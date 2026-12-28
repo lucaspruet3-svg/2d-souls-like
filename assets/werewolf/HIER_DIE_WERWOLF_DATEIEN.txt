@@ -1,0 +1,1 @@
+Hierhin: Idle, Walk, Run, Run+Attack, Attack_1, Attack_2, Attack_3, Jump, Hurt, Dead (Spritesheets, GIFs oder Ordner mit Einzelbildern)

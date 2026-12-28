@@ -1,0 +1,1 @@
+Hierhin: enemy.idle.gif, enemy.run.gif, enemy.attack.gif, enemy.hit.gif, enemy.death.gif (240x240)

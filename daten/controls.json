@@ -1,0 +1,88 @@
+{
+  "left": [
+    [
+      "key",
+      97
+    ],
+    [
+      "key",
+      1073741904
+    ]
+  ],
+  "right": [
+    [
+      "key",
+      100
+    ],
+    [
+      "key",
+      1073741903
+    ]
+  ],
+  "jump": [
+    [
+      "key",
+      32
+    ],
+    null
+  ],
+  "down": [
+    [
+      "key",
+      115
+    ],
+    [
+      "key",
+      1073741905
+    ]
+  ],
+  "roll": [
+    [
+      "key",
+      1073742049
+    ],
+    null
+  ],
+  "dash": [
+    [
+      "mouse",
+      7
+    ],
+    null
+  ],
+  "attack": [
+    [
+      "mouse",
+      1
+    ],
+    null
+  ],
+  "heal": [
+    [
+      "key",
+      114
+    ],
+    null
+  ],
+  "interact": [
+    [
+      "key",
+      101
+    ],
+    null
+  ],
+  "test_damage": [
+    [
+      "key",
+      104
+    ],
+    null
+  ],
+  "revive": [
+    [
+      "key",
+      116
+    ],
+    null
+  ]
+}

@@ -1,0 +1,312 @@
+{
+ "w": 300,
+ "h": 30,
+ "sky": "day",
+ "bg": "forest",
+ "dark": 0,
+ "title": "Der Wald",
+ "tiles": [
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "...........................................................................................................................................................................................................................................................................................................D",
+  "DDDDDD..........................................................................................DDDDDDDDDDDDDD........................................................................................................................DDDDDDDDDDDDDD.......................................................D",
+  "DDDDDD..........................................................................................DDDD..................................................................................................................................DDDD.................................................................D",
+  "DDDDDD......................................................................................DD..DDDD..............................................................................................................................DD..DDDD.................................................................D",
+  "DDDDDD..........................................................................................DDDD..................................................................................................................................DDDD............DD...................................................D",
+  "DDDDDD..........................................................................................DDDD..................................................................................................................................DDDD.................................................................D",
+  "DDDDDD...................................................................................DD.....DDDD...........................................................................................................................DD.....DDDD.................................................................D",
+  "DDDDDD..........................................................................................DDDD..................................................................................................................................DDDD...............DD................................................D",
+  "DDDDDD..........................................................................................DDDD..................................................................................................................................DDDD.................................................................D",
+  "DDDDDD..................................................................DDDDDDDD......DD........DDDD........................................................................................................................DD........DDDD.................................................................D",
+  "DDDDDD..................................................................DDDDDDDD................DDDD..................................................................................................................................DDDD..................DD.............................................D",
+  "DDDDDD............................................OO............DDDDDDDDDDDDDDDD................DDDD...........................................................................................................OO.....................DDDD.................................................................D",
+  "UUUUUU........................................OO................DDDDDDDDDDDDDDDD...DD...........DDDD.......................................................................................................OO......OO....DD...........DDDD......................................................DDDD.......D",
+  "UUUUUU..................................................DDDDDDDDDDDDDDDDDDDDDDDD................DDDD..................................................................................DDDDDDDD........................................DDDD..................................................DDDDDDDD.......D",
+  "UUUUUU..................OO..........TT..................DDDDDDDDDDDDDDDDDDDDDDDD................DDDD..........TT.....................TT.......................TT............TT..DDDDDDDDDDDDDDDDDD....................................DDDD........................................TT........DDDDDDDD.......D",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...............DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...............DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDWWWWWWWWWWWDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...............DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDWWWWWWWWWWWDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...TTTTTTTTT...DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+  "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+ ],
+ "objects": [
+  {
+   "type": "player",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "werewolf",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "type": "werewolf",
+   "x": 68,
+   "y": 17
+  },
+  {
+   "type": "werewolf",
+   "x": 120,
+   "y": 21
+  },
+  {
+   "type": "werewolf",
+   "x": 128,
+   "y": 21
+  },
+  {
+   "type": "werewolf",
+   "x": 186,
+   "y": 19
+  },
+  {
+   "type": "werewolf",
+   "x": 262,
+   "y": 21
+  },
+  {
+   "type": "werewolf",
+   "x": 271,
+   "y": 21
+  },
+  {
+   "type": "werewolf",
+   "x": 279,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 150,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 257,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 104,
+   "y": 7
+  },
+  {
+   "type": "fire",
+   "x": 116,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 194,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 219,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 239,
+   "y": 7
+  },
+  {
+   "type": "fire",
+   "x": 266,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 40,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 57,
+   "y": 19
+  },
+  {
+   "type": "tree",
+   "x": 66,
+   "y": 17
+  },
+  {
+   "type": "tree",
+   "x": 74,
+   "y": 15
+  },
+  {
+   "type": "tree",
+   "x": 80,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 98,
+   "y": 7
+  },
+  {
+   "type": "tree",
+   "x": 112,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 123,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 131,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 137,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 144,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 150,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 156,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 163,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 169,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 175,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 183,
+   "y": 19
+  },
+  {
+   "type": "tree",
+   "x": 188,
+   "y": 19
+  },
+  {
+   "type": "tree",
+   "x": 196,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 198,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 236,
+   "y": 7
+  },
+  {
+   "type": "tree",
+   "x": 241,
+   "y": 7
+  },
+  {
+   "type": "tree",
+   "x": 257,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 261,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 268,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 274,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 280,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 286,
+   "y": 19
+  },
+  {
+   "type": "tree",
+   "x": 294,
+   "y": 21
+  },
+  {
+   "type": "tree",
+   "x": 297,
+   "y": 21
+  },
+  {
+   "type": "dusk",
+   "x": 215,
+   "y": 21
+  }
+ ]
+}

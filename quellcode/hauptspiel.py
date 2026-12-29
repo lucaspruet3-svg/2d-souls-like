@@ -70,9 +70,11 @@ FPS = 60
 
 GRAVITY = 0.5
 MAX_FALL = 12
-RUN_SPEED = 2.2
+RUN_SPEED = 2.5
 CROUCH_SPEED = 1.0
-JUMP_SPEED = -9.0
+JUMP_SPEED = -9.2
+COYOTE_FRAMES = 7                 # noch springen, wenn man gerade eine Kante verlassen hat
+JUMP_BUFFER_FRAMES = 8            # früher Tastendruck wird bei der Landung ausgeführt
 ROLL_SPEED = 4.0
 DASH_SPEED = 5.5
 SLIDE_SPEED = 4.0
@@ -188,6 +190,11 @@ class Player:
         self.vx = self.vy = 0.0
         self.facing = 1
         self.on_ground = False
+        self.coyote_timer = 0
+        self.jump_buffer = 0
+        self.jump_hold = 0
+        self.camera_shake = 0
+        self.dust_timer = 0
         self.solids = []
 
         self.state = "free"
@@ -246,6 +253,8 @@ class Player:
         if self.state == "dead" or self.invincible:
             return
         self.hp -= amount
+        self.camera_shake = max(self.camera_shake, 6)
+        self.burst(9, (255, 104, 76))
         self.slide_phase = None
         self.combo_queued = False
         self.heal_timer = 0
@@ -270,6 +279,8 @@ class Player:
         self.rect.midbottom = self.spawn
         self.fx, self.fy = float(self.rect.x), float(self.rect.y)
         self.vx = self.vy = 0.0
+        self.coyote_timer = self.jump_buffer = self.jump_hold = 0
+        self.camera_shake = 0
         self.state = "free"
         self.anim.play("Idle", restart=True)
 
@@ -279,6 +290,15 @@ class Player:
         right = inp.held("right")
         down = inp.held("down")
         direction = int(right) - int(left)
+
+        if inp.tapped("jump"):
+            self.jump_buffer = JUMP_BUFFER_FRAMES
+        elif self.jump_buffer > 0:
+            self.jump_buffer -= 1
+        if self.on_ground:
+            self.coyote_timer = COYOTE_FRAMES
+        elif self.coyote_timer > 0:
+            self.coyote_timer -= 1
 
         self.invincible = self.hit_invuln > 0
         if self.hit_invuln > 0:
@@ -467,12 +487,16 @@ class Player:
             return
 
         # --- Springen (aus der Hocke nur, wenn Platz zum Aufstehen ist)
-        if inp.tapped("jump") and grounded:
+        if self.jump_buffer > 0 and (grounded or self.coyote_timer > 0):
             if not self.crouching or self.can_stand():
                 if self.crouching:
                     self.set_height(HITBOX_H)
                     self.crouching = False
                 self.vy = JUMP_SPEED
+                self.jump_buffer = 0
+                self.coyote_timer = 0
+                self.jump_hold = 10
+                self.burst(5, (210, 220, 232))
 
         airborne = not self.on_ground or self.vy < 0
 
@@ -560,6 +584,8 @@ class Player:
         if inp.tapped("jump"):
             self.vx = -d * WALL_JUMP_VX
             self.vy = WALL_JUMP_VY
+            self.jump_buffer = 0
+            self.jump_hold = 0
             self.facing = -d
             self.wall_lock = 12
             self.wall_cd = 12
@@ -663,12 +689,15 @@ class Player:
         self.rect.midbottom = pos
         self.fx, self.fy = float(self.rect.x), float(self.rect.y)
         self.vx = self.vy = 0.0
+        self.coyote_timer = self.jump_buffer = self.jump_hold = 0
         if self.state != "dead":
             self.state = "free"
             self.anim.play("Idle", restart=True)
 
     # ---- Physik
     def physics(self, solids):
+        was_grounded = self.on_ground
+        fall_speed = self.vy
         if self.state == "dash":
             self.vy = 0
         elif self.state == "wall":
@@ -704,13 +733,30 @@ class Player:
         if grounded:
             self.vy = 0
             self.fy = float(self.rect.y)
+            if not was_grounded and fall_speed > 3.0:
+                self.burst(min(12, 4 + round(fall_speed)), (178, 181, 190))
+                self.camera_shake = max(self.camera_shake, min(5, round(fall_speed * .35)))
         self.on_ground = grounded
 
     def update(self, inp, solids, dt_ms):
         self.solids = solids
         self.handle_state(inp)
+        if self.jump_hold > 0:
+            if inp.held("jump") and self.vy < 0:
+                self.vy = max(-9.8, self.vy - .08)
+                self.jump_hold -= 1
+            elif self.vy < 0:
+                self.vy = max(self.vy, -4.2)
+                self.jump_hold = 0
+            else:
+                self.jump_hold = 0
         self.physics(solids)
         self.anim.update(dt_ms)
+        self.camera_shake = max(0, self.camera_shake - 1)
+        if self.on_ground and self.state == "free" and abs(self.vx) > 1.2:
+            self.dust_timer += 1
+            if self.dust_timer % 7 == 0:
+                self.sparkle((162, 162, 174))
         for p in self.sparks:
             p[1] += p[2]
             p[3] -= 1
@@ -1179,6 +1225,13 @@ def main():
 
         # Kamera folgt dem Spieler
         cam_x, cam_y = camera(player.rect, world_w, world_h)
+        if player.camera_shake:
+            cam_x += random.randint(-player.camera_shake, player.camera_shake)
+            cam_y += random.randint(-player.camera_shake // 2, player.camera_shake // 2)
+            if world_w >= VIEW_W:
+                cam_x = max(0, min(world_w - VIEW_W, cam_x))
+            if world_h >= VIEW_H:
+                cam_y = max(0, min(world_h - VIEW_H, cam_y))
 
         if level:
             level.draw_background(view, cam_x)

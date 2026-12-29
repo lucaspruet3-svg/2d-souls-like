@@ -232,15 +232,21 @@ class Menu:
         self.f_big = pg.font.Font(None, 46)
         self.f_mid = pg.font.Font(None, 34)
         self.f_small = pg.font.Font(None, 26)
+        self.haze_size = max(100, round(self.h * .14))
+        self.menu_haze = pg.Surface((self.haze_size * 2, self.haze_size * 2), pg.SRCALPHA)
+        pg.draw.circle(self.menu_haze, (185, 87, 30, 22), (self.haze_size, self.haze_size), self.haze_size)
+        pg.draw.circle(self.menu_haze, (255, 142, 53, 38), (self.haze_size, self.haze_size), round(self.haze_size * .32))
         self._layout()
 
     # ------------------------------------------------------------ Layout
     def _layout(self):
         cx = self.w // 2
         self.main_rects = []
+        menu_x = round(self.w * 0.12)
+        menu_y = round(self.h * 0.38)
+        menu_w = min(560, round(self.w * 0.34))
         for i in range(4):
-            r = pg.Rect(0, 0, 460, 66)
-            r.center = (cx, 340 + i * 90)
+            r = pg.Rect(menu_x, menu_y + i * 88, menu_w, 70)
             self.main_rects.append(r)
 
         n = len(ACTIONS)
@@ -403,14 +409,64 @@ class Menu:
             self._draw_controls(surf)
 
     def _draw_main(self, surf):
-        cx = self.w // 2
-        self._text(surf, self.f_title, TITLE, GOLD, center=(cx, 170))
+        # Horizontale Schichten halten den Hintergrund ruhig hinter dem Menü.
+        for i in range(28):
+            shade = i / 27
+            color = (round(9 + shade * 13), round(12 + shade * 14), round(19 + shade * 16))
+            y0 = i * self.h // 28
+            y1 = (i + 1) * self.h // 28
+            pg.draw.rect(surf, color, (0, y0, self.w, max(1, y1 - y0)))
+
+        # Ferne Berge und die dunkle Silhouette einer zerfallenen Festung.
+        horizon = round(self.h * 0.73)
+        pg.draw.polygon(surf, (20, 25, 32), [(0, horizon), (round(self.w * .13), round(self.h * .53)),
+                         (round(self.w * .25), round(self.h * .69)), (round(self.w * .40), round(self.h * .48)),
+                         (round(self.w * .54), round(self.h * .70)), (round(self.w * .72), round(self.h * .50)),
+                         (round(self.w * .88), round(self.h * .68)), (self.w, round(self.h * .55)), (self.w, self.h), (0, self.h)])
+        pg.draw.polygon(surf, (13, 17, 23), [(0, round(self.h * .82)), (round(self.w * .23), round(self.h * .75)),
+                         (round(self.w * .38), round(self.h * .81)), (round(self.w * .57), round(self.h * .72)),
+                         (round(self.w * .78), round(self.h * .79)), (self.w, round(self.h * .70)), (self.w, self.h), (0, self.h)])
+        tower_x = round(self.w * .77)
+        pg.draw.rect(surf, (9, 12, 17), (tower_x, round(self.h * .35), round(self.w * .08), round(self.h * .48)))
+        pg.draw.polygon(surf, (9, 12, 17), [(tower_x - 18, round(self.h * .36)),
+                         (tower_x + round(self.w * .04), round(self.h * .25)),
+                         (tower_x + round(self.w * .08) + 18, round(self.h * .36))])
+        for wx in (tower_x + 45, tower_x + round(self.w * .055)):
+            pg.draw.rect(surf, (112, 62, 32), (wx, round(self.h * .47), 12, 36))
+
+        # Haze and a small ember glow anchor the artwork on the right.
+        glow_x, glow_y = round(self.w * .79), round(self.h * .78)
+        surf.blit(self.menu_haze, (glow_x - self.haze_size, glow_y - self.haze_size))
+        pg.draw.polygon(surf, (39, 28, 22), [(glow_x - 30, glow_y + 26), (glow_x - 18, glow_y + 5),
+                         (glow_x, glow_y - 4), (glow_x + 20, glow_y + 8), (glow_x + 31, glow_y + 26)])
+        pg.draw.polygon(surf, (232, 116, 42), [(glow_x - 16, glow_y + 13), (glow_x - 8, glow_y - 8),
+                         (glow_x + 1, glow_y + 4), (glow_x + 10, glow_y - 13),
+                         (glow_x + 18, glow_y + 13)])
+        pg.draw.polygon(surf, (255, 208, 112), [(glow_x - 5, glow_y + 10), (glow_x + 1, glow_y - 4),
+                         (glow_x + 7, glow_y + 10)])
+
+        cx = round(self.w * .12)
+        title_y = round(self.h * .20)
+        pg.draw.line(surf, (150, 100, 54), (cx, title_y - 46), (cx + 96, title_y - 46), 2)
+        self._text(surf, self.f_small, "EINE REISE DURCH VERLORENE REICHE", DIM,
+                   midleft=(cx, title_y - 24))
+        self._text(surf, self.f_title, TITLE, GOLD, midleft=(cx, title_y + 42))
+        pg.draw.line(surf, (80, 68, 54), (cx, title_y + 91), (cx + 530, title_y + 91), 1)
         for i, (rect, (label, _)) in enumerate(zip(self.main_rects, self._main_items())):
-            pg.draw.rect(surf, BOX_HOT if i == self.sel else BOX, rect, border_radius=10)
-            pg.draw.rect(surf, GOLD if i == self.sel else DIM, rect, 2, border_radius=10)
-            self._text(surf, self.f_big, label, GOLD if i == self.sel else TEXT, center=rect.center)
-        self._text(surf, self.f_small, "Pfeiltasten + Enter oder Maus",
-                   DIM, midbottom=(cx, self.h - 30))
+            selected = i == self.sel
+            pg.draw.rect(surf, (24, 27, 34), rect, border_radius=4)
+            pg.draw.rect(surf, GOLD if selected else (65, 68, 75), rect, 2 if selected else 1, border_radius=4)
+            if selected:
+                pg.draw.rect(surf, GOLD, (rect.left, rect.top + 10, 4, rect.height - 20))
+                self._text(surf, self.f_mid, "›", GOLD, midleft=(rect.left + 24, rect.centery))
+            self._text(surf, self.f_mid, label, GOLD if selected else (205, 205, 207),
+                       midleft=(rect.left + 54, rect.centery))
+            self._text(surf, self.f_small, f"{i + 1:02d}", DIM,
+                       midright=(rect.right - 20, rect.centery))
+        self._text(surf, self.f_small, "PFEILTASTEN  ·  ENTER  ·  MAUS", (151, 151, 154),
+                   midleft=(cx, self.h - 38))
+        self._text(surf, self.f_small, "DIE WELT VERGISST NICHT", (111, 111, 119),
+                   midright=(self.w - 48, self.h - 30))
 
     def _draw_controls(self, surf):
         cx = self.w // 2

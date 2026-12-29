@@ -1194,6 +1194,7 @@ class CustomLevel:
         self.enemy_spawns = [foot(o) for o in of("enemy")]
         self.enemy2_spawns = [foot(o) for o in of("enemy2")]
         self.werewolf_spawns = [foot(o) for o in of("werewolf")]
+        self.boss_spawns = [foot(o) for o in of("boss")]
         self.fires = [(foot(o)[0], foot(o)[1] - 6) for o in of("fire")]
         self.trees = [(o["x"], o["y"]) for o in of("tree")]
 
@@ -1250,6 +1251,8 @@ class CustomLevel:
                     self.hazards.append((pygame.Rect(x * TW + 1, y * TH + 4, TW - 2, TH - 4), HAZARDS[c]))
                     if y == 0 or self.tiles[y - 1][x] != "X":
                         self._acid_tops.append((x, y))
+                elif c in HAZARDS:                          # Glut, Kaktus und künftige Gefahren
+                    self.hazards.append((pygame.Rect(x * TW + 2, y * TH + 5, TW - 4, TH - 5), HAZARDS[c]))
 
         # ---- Lichtquellen (nur sichtbar, wenn dark > 0): (x, y, Radius, Farbe)
         self.lights = [(tx, ty, 125, (255, 170, 80)) for tx, ty, _ in self.torches]

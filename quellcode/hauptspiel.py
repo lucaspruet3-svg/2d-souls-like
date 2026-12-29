@@ -52,9 +52,11 @@ import pygame
 
 from .animation import AnimData, Animator, DEFAULT_FRAME_MS, FRAME_MS, load_gif
 from .gegner import (
-    Enemy, Enemy2, Werewolf, load_enemy2_animations, load_enemy_animations, load_werewolf_animations,
+    Boss, Enemy, Enemy2, Werewolf, load_boss_animations, load_enemy2_animations, load_enemy_animations,
+    load_werewolf_animations,
 )
 from .level import build_area, load_level
+from .leveldaten import AREA_IDS
 from .steuerung import Bindings, Input, Menu, binding_name
 
 
@@ -105,6 +107,13 @@ HEAL_FRAMES = 100              # Dauer des Trinkens (60 Frames = 1 Sekunde), du 
 HEAL_APPLY_AT = 0.45           # ab diesem Teil wirkt die Flasche; wirst du vorher getroffen, ist sie verloren
 HEAL_ANIM = "Crouch"           # Animation beim Trinken und Rasten
 REST_FRAMES = 80
+
+# Seelen: Gegner geben Seelen, beim Tod bleiben sie liegen. Am Lagerfeuer mit 1/2/3 ausgeben.
+LEVEL_BASE_COST = 200          # erste Stufe
+LEVEL_COST_STEP = 100          # jede weitere Stufe kostet so viel mehr
+HP_PER_LEVEL = 15
+STAMINA_PER_LEVEL = 10
+DAMAGE_PER_LEVEL = 0.10
 
 # Wand
 WALL_MIN_H = 40                # nur Hindernisse mind. so hoch zählen als Wand (keine dünnen Plattformen)
@@ -200,8 +209,12 @@ class Player:
         self.rest_timer = 0
         self.sparks = []               # Partikel: [x, y, vy, Leben, Farbe]
 
-        self.stamina = float(MAX_STAMINA)
-        self.hp = MAX_HP
+        self.max_hp, self.max_stamina = MAX_HP, MAX_STAMINA
+        self.damage_bonus = 1.0
+        self.level = 0
+        self.souls = 0
+        self.stamina = float(self.max_stamina)
+        self.hp = self.max_hp
         self.invincible = False
         self.hit_invuln = 0
 
@@ -247,9 +260,9 @@ class Player:
             self.anim.play("Hit", loop=False, restart=True)
 
     def respawn(self):
-        self.hp = MAX_HP
+        self.hp = self.max_hp
         self.flasks = HEAL_FLASKS
-        self.stamina = float(MAX_STAMINA)
+        self.stamina = float(self.max_stamina)
         self.set_height(HITBOX_H)
         self.crouching = False
         self.rect.midbottom = self.spawn
@@ -374,7 +387,7 @@ class Player:
         # ---- Frei
         if self.state == "free":
             self.free_logic(direction, down, inp)
-            self.stamina = min(MAX_STAMINA, self.stamina + STAMINA_REGEN)
+            self.stamina = min(self.max_stamina, self.stamina + STAMINA_REGEN)
 
     def free_logic(self, direction, down, inp):
         down_tapped = inp.tapped("down")
@@ -415,7 +428,7 @@ class Player:
             return
 
         # --- Heilen: Flasche trinken (nur am Boden und wenn Leben fehlt)
-        if inp.tapped("heal") and grounded and self.flasks > 0 and self.hp < MAX_HP and not self.crouching:
+        if inp.tapped("heal") and grounded and self.flasks > 0 and self.hp < self.max_hp and not self.crouching:
             self.flasks -= 1
             self.state = "heal"
             self.heal_timer = HEAL_FRAMES
@@ -578,7 +591,27 @@ class Player:
         return pygame.Rect(x, self.rect.top + 4, ATTACK_REACH, max(1, self.rect.height - 8 + extra))
 
     def attack_damage(self):
-        return ATTACK_DAMAGE[self.attack_step]
+        return round(ATTACK_DAMAGE[self.attack_step] * self.damage_bonus)
+
+    def level_cost(self):
+        return LEVEL_BASE_COST + LEVEL_COST_STEP * self.level
+
+    def level_up(self, what):
+        """what = 'hp' | 'stamina' | 'damage'. False, wenn die Seelen nicht reichen."""
+        cost = self.level_cost()
+        if self.souls < cost:
+            return False
+        self.souls -= cost
+        self.level += 1
+        if what == "hp":
+            self.max_hp += HP_PER_LEVEL
+            self.hp = self.max_hp
+        elif what == "stamina":
+            self.max_stamina += STAMINA_PER_LEVEL
+        else:
+            self.damage_bonus += DAMAGE_PER_LEVEL
+        self.burst(20, (190, 150, 255))
+        return True
 
     # ---- Heilen / Rasten
     def sparkle(self, color):
@@ -595,7 +628,7 @@ class Player:
             self.heal_timer -= 1
             if not self.heal_applied and HEAL_FRAMES - self.heal_timer >= HEAL_FRAMES * HEAL_APPLY_AT:
                 self.heal_applied = True
-                self.hp = min(MAX_HP, self.hp + HEAL_AMOUNT)
+                self.hp = min(self.max_hp, self.hp + HEAL_AMOUNT)
                 self.burst(14, (120, 255, 150))
             if self.heal_timer % 4 == 0:
                 self.sparkle((120, 255, 150))
@@ -610,8 +643,8 @@ class Player:
 
     def start_rest(self):
         """Am Lagerfeuer rasten: Leben, Ausdauer und Flaschen voll. (Gegner/Checkpoint regelt main.py)"""
-        self.hp = MAX_HP
-        self.stamina = float(MAX_STAMINA)
+        self.hp = self.max_hp
+        self.stamina = float(self.max_stamina)
         self.flasks = HEAL_FLASKS
         self.state = "rest"
         self.rest_timer = REST_FRAMES
@@ -786,6 +819,7 @@ def main():
     enemy_anims = load_enemy_animations()
     enemy2_anims = load_enemy2_animations()      # None, wenn keine Dateien in assets/enemy2 liegen
     werewolf_anims = load_werewolf_animations()  # None, wenn keine Dateien in assets/werewolf liegen
+    boss_anims = load_boss_animations(werewolf_anims)
     player = Player(100, 200, anims)
 
     level, solids, world_w, world_h, enemies, title_timer = None, [], 0, 0, [], 0
@@ -799,16 +833,34 @@ def main():
                 out.append(Werewolf(x, y, werewolf_anims))
             else:
                 out.append(Enemy2(x, y, enemy2_anims) if enemy2_anims else Enemy(x, y, enemy_anims))
+        if boss_anims:
+            out += [Boss(x, y, boss_anims) for x, y in getattr(lv, "boss_spawns", [])]
         return out
+
+    checkpoint = None                      # (Gebietsname, Position) des letzten Lagerfeuers
+    bloodstain = None                      # liegengelassene Seelen: {"area", "pos", "souls"}
+    safe_pos = (0, 0)                      # letzter sicherer Boden
+    death_timer = victory_timer = 0
+
+    area_enemies = {}                      # Gebietsname -> Gegner, damit Besiegte besiegt bleiben
 
     def enter_area(lv):
         """Neues Gebiet betreten: Welt, Gegner und Spielerposition setzen."""
-        nonlocal level, solids, world_w, world_h, enemies, title_timer
+        nonlocal level, solids, world_w, world_h, enemies, title_timer, safe_pos
         level = lv
         if lv:
             solids, world_w, world_h = lv.solids, lv.world_w, lv.world_h
             spawn = lv.player_spawn or (3 * lv.tw, 2 * lv.th)
-            enemies = spawn_enemies(lv)
+            name = getattr(lv, "name", None)
+            if name in area_enemies:           # schon besucht: Tote bleiben liegen, Lebende starten neu
+                enemies = area_enemies[name]
+                for en in enemies:
+                    if en.state != "dead":
+                        en.respawn()
+            else:
+                enemies = spawn_enemies(lv)
+                if name:
+                    area_enemies[name] = enemies
             title_timer = 200 if getattr(lv, "title", "") else 0
         else:                                  # einfache Test-Welt aus Rechtecken
             solids, world_w = build_world()
@@ -817,6 +869,7 @@ def main():
             enemies = [Enemy(x, y, enemy_anims) for x, y in ENEMY_SPAWNS]
             title_timer = 0
         player.teleport(spawn)
+        safe_pos = spawn
 
     enter_area(load_level(VIEW_W, VIEW_H))     # Startgebiet (Höhle, siehe START_AREA in level.py)
     debug = False
@@ -830,10 +883,11 @@ def main():
     for a in sys.argv[1:]:
         if a.startswith("--area="):
             start_area = a[len("--area="):]
-    if start_area in ("cave", "forest", "custom"):   # vom Editor (F5) gestartet: direkt in die Zone
+    if start_area in AREA_IDS:                       # vom Editor (F5) gestartet: direkt in die Zone
         enter_area(build_area(start_area, VIEW_W, VIEW_H))
         mode = "game"
         menu.in_game = True
+    checkpoint = (getattr(level, "name", None), player.spawn)
 
     while True:
         dt = min(clock.tick(FPS), 50)
@@ -849,6 +903,8 @@ def main():
                     quit_game()
                 if result == "custom":
                     enter_area(build_area("custom", VIEW_W, VIEW_H))
+                    checkpoint = ("custom", player.spawn)
+                    bloodstain = None
                     mode = "game"
                     menu.in_game = True
                     menu.screen = "main"
@@ -879,11 +935,12 @@ def main():
             if e.key == pygame.K_F1:
                 debug = not debug
             if debug and e.key == pygame.K_F5 and not pending_area:
-                order = ["cave", "forest", "custom"]
+                order = AREA_IDS
                 cur = getattr(level, "name", "")
                 pending_area = order[(order.index(cur) + 1) % len(order)] if cur in order else "cave"
             if e.key == pygame.K_F6 and getattr(level, "data_driven", False) and not pending_area:
                 pending_area = level.name      # Gebiet neu laden (nach Speichern im Editor)
+                area_enemies.pop(level.name, None)    # Gegner neu aus der Datei setzen
                 pending_from = None
             if e.key == pygame.K_F3:
                 print("FRAME_MS = {")
@@ -901,6 +958,9 @@ def main():
                         for k in sorted(pack.real):
                             print(f'    "{k}": {pack[k].durations[0]},')
                         print("}")
+            upgrade = {pygame.K_1: "hp", pygame.K_2: "stamina", pygame.K_3: "damage"}.get(e.key)
+            if upgrade and player.state in ("free", "rest") and near_fire(player, level):
+                player.level_up(upgrade)
             if debug and e.key == pygame.K_F4:
                 tune_enemy = not tune_enemy
                 print("Tuning-Ziel:", "nächster Gegner" if tune_enemy else "Spieler")
@@ -957,10 +1017,41 @@ def main():
                         and hitbox.colliderect(en.rect)):
                     player.hit_ids.add(id(en))
                     en.take_hit(player.attack_damage(), player.facing)
+                    if en.state == "dead":
+                        player.souls += en.SOULS
+                        if isinstance(en, Boss):
+                            victory_timer = 300
+
+            # Sicherer Boden merken (dort bleiben nach dem Tod die Seelen liegen)
+            hazards = getattr(level, "hazard_rects", None)
+            if (player.state != "dead" and player.on_ground
+                    and not (hazards and any(player.rect.colliderect(r) for r, _ in hazards()))):
+                safe_pos = player.rect.midbottom
+
+            # Gerade gestorben: Seelen fallen lassen (alte Lache ist damit verloren)
+            here = getattr(level, "name", None)
+            if player.state == "dead" and not player_was_dead:
+                bloodstain = {"area": here, "pos": safe_pos, "souls": player.souls} if player.souls else None
+                player.souls = 0
+                if checkpoint[0] == here:
+                    player.spawn = checkpoint[1]
+
+            # Eigene Seelen wieder einsammeln
+            if (bloodstain and player.state != "dead" and bloodstain["area"] == here
+                    and player.rect.colliderect(pygame.Rect(bloodstain["pos"][0] - 10, bloodstain["pos"][1] - 24, 20, 24))):
+                player.souls += bloodstain["souls"]
+                player.burst(16, (190, 150, 255))
+                bloodstain = None
 
             # Nach dem Wiederbeleben werden die noch lebenden Gegner (und die Fallen) zurückgesetzt.
             # Besiegte Gegner bleiben für immer besiegt.
-            if player_was_dead and player.state != "dead":
+            revived = player_was_dead and player.state != "dead"
+            if revived and checkpoint[0] != here:      # Lagerfeuer liegt in einem anderen Gebiet
+                enter_area(build_area(checkpoint[0], VIEW_W, VIEW_H))
+                player.teleport(checkpoint[1])
+                safe_pos = checkpoint[1]
+            elif revived:
+                safe_pos = player.rect.midbottom
                 for en in enemies:
                     if en.state != "dead":
                         en.respawn()
@@ -975,6 +1066,7 @@ def main():
             if fire and inp.tapped("interact") and player.state == "free" and player.on_ground:
                 player.start_rest()
                 player.spawn = (fire[0], fire[1] + 6)
+                checkpoint = (getattr(level, "name", None), player.spawn)
 
             # Ausgang in ein anderes Gebiet
             exit_rect = getattr(level, "exit_rect", None)
@@ -995,6 +1087,10 @@ def main():
                 pygame.draw.rect(view, (80, 75, 90), s.move(-cam_x, -cam_y))
         for en in enemies:
             en.draw(view, cam_x, debug, cam_y)
+        if bloodstain and bloodstain["area"] == getattr(level, "name", None):
+            bx, by = bloodstain["pos"][0] - cam_x, bloodstain["pos"][1] - cam_y
+            pygame.draw.circle(view, (110, 70, 200), (bx, by - 8), 6 + (pygame.time.get_ticks() // 300) % 2)
+            pygame.draw.circle(view, (230, 210, 255), (bx, by - 8), 3)
         player.draw(view, cam_x, debug, cam_y)
         if level:
             level.draw_layers(view, cam_x, cam_y, front=True)
@@ -1008,9 +1104,20 @@ def main():
             keys = bindings.get("interact")
             label = font.render(f"[{binding_name(keys[0]) if keys else '?'}] Rasten", True, (255, 230, 170))
             view.blit(label, (fire[0] - cam_x - label.get_width() // 2, fire[1] - cam_y - 34))
+            menu_text = f"1 Leben  2 Ausdauer  3 Schaden  ({player.level_cost()} Seelen)"
+            color = (210, 190, 255) if player.souls >= player.level_cost() else (140, 130, 150)
+            label = font.render(menu_text, True, color)
+            view.blit(label, ((VIEW_W - label.get_width()) // 2, VIEW_H - 16))
 
-        draw_bar(view, 10, 10, 100, 8, player.hp, MAX_HP, (180, 40, 40))
-        draw_bar(view, 10, 22, 80, 6, player.stamina, MAX_STAMINA, (60, 170, 60))
+        draw_bar(view, 10, 10, player.max_hp, 8, player.hp, player.max_hp, (180, 40, 40))
+        draw_bar(view, 10, 22, player.max_stamina * 4 // 5, 6, player.stamina, player.max_stamina, (60, 170, 60))
+        souls = font.render(f"Seelen {player.souls}", True, (220, 205, 255))
+        view.blit(souls, (VIEW_W - souls.get_width() - 10, 10))
+        for en in enemies:                     # Boss-Leiste unten, sobald er in der Nähe ist
+            if isinstance(en, Boss) and en.state != "dead" and abs(en.rect.centerx - player.rect.centerx) < 320:
+                name = font.render(en.NAME, True, (240, 220, 200))
+                view.blit(name, (90, VIEW_H - 40))
+                draw_bar(view, 90, VIEW_H - 28, 300, 7, en.hp, en.MAX_HP, (170, 30, 30))
         for i in range(HEAL_FLASKS):           # Heilflaschen
             pygame.draw.circle(view, (240, 190, 70) if i < player.flasks else (60, 55, 50), (14 + i * 12, 38), 4)
             pygame.draw.circle(view, (20, 20, 20), (14 + i * 12, 38), 4, 1)
@@ -1024,6 +1131,20 @@ def main():
             img = title_font.render(level.title, True, (244, 236, 210))
             img.set_alpha(max(0, min(255, title_timer * 3, (200 - title_timer) * 6)))
             window.blit(img, img.get_rect(center=(window.get_width() // 2, 130)))
+        death_timer = death_timer + 1 if player.state == "dead" else 0
+        if death_timer:
+            fade_surf.set_alpha(min(170, death_timer * 3))
+            window.blit(fade_surf, (0, 0))
+            img = title_font.render("DU BIST GESTORBEN", True, (190, 40, 40))
+            window.blit(img, img.get_rect(center=(window.get_width() // 2, window.get_height() // 2 - 30)))
+            keys = bindings.get("revive")
+            hint = title_font.render(f"[{binding_name(keys[0]) if keys else '?'}] Wiederbeleben", True, (210, 200, 190))
+            hint = pygame.transform.smoothscale(hint, (hint.get_width() // 2, hint.get_height() // 2))
+            window.blit(hint, hint.get_rect(center=(window.get_width() // 2, window.get_height() // 2 + 30)))
+        elif victory_timer:
+            victory_timer -= 1
+            img = title_font.render("BOSS BESIEGT", True, (240, 200, 90))
+            window.blit(img, img.get_rect(center=(window.get_width() // 2, window.get_height() // 3)))
         if fade > 0:
             fade_surf.set_alpha(fade)
             window.blit(fade_surf, (0, 0))

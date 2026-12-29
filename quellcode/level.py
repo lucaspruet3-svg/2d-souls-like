@@ -488,7 +488,8 @@ def build_area(name, view_w, view_h, came_from=None):
     Geht das bei Höhle/Wald schief, werden die eingebauten Originale (cave.py / forest.py) verwendet."""
     try:
         from .gebiete import CustomLevel
-        return CustomLevel(view_w, view_h, area=name if name in ("cave", "forest", "custom") else "cave",
+        from .leveldaten import AREA_IDS
+        return CustomLevel(view_w, view_h, area=name if name in AREA_IDS else "cave",
                            came_from=came_from)
     except Exception as err:                       # noqa: BLE001
         if name == "custom":

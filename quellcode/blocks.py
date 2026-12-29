@@ -567,6 +567,92 @@ def banner_tile(rnd):
     return s
 
 
+# ----------------------------------------------------------------- Weltreise: Sumpf, Dorf, Festung, Tempel
+def mud_tile(rnd):
+    """Schlamm: dunkles Braungrün mit Blasen und feuchtem Glanz (Sumpfboden)."""
+    base = rnd.choice(((74, 70, 44), (68, 64, 40), (80, 74, 48)))
+    s = noise_tile(base, rnd, specks=24, spread=12)
+    for _ in range(3):
+        x, y = rnd.randrange(1, TW - 5), rnd.randrange(3, TH - 2)
+        pygame.draw.rect(s, shade(base, 22), (x, y, rnd.randint(3, 5), 1))
+        pygame.draw.rect(s, shade(base, -22), (x, y + 1, rnd.randint(2, 4), 1))
+    for _ in range(2):
+        bx, by = rnd.randrange(2, TW - 6), rnd.randrange(2, TH - 5)
+        pygame.draw.ellipse(s, shade(base, 34), (bx, by, 4, 3), 1)
+        _put(s, bx + 1, by, (150, 160, 100))
+    for _ in range(3):
+        _put(s, rnd.randrange(TW), rnd.randrange(TH), (88, 120, 56))
+    return s
+
+
+def reeds_tile(rnd):
+    """Schilf mit Rohrkolben (Deko, steht auf dem Boden)."""
+    s = pygame.Surface((TW, TH), pygame.SRCALPHA)
+    for x in rnd.sample((2, 5, 8, 11, 14), 4):
+        top = rnd.randint(2, 7)
+        col = rnd.choice(((92, 120, 62), (110, 138, 70), (72, 98, 54)))
+        pygame.draw.line(s, col, (x, TH - 1), (x + rnd.randint(-1, 1), top))
+        if rnd.random() < 0.6:
+            s.fill((104, 64, 36), (x, top - 1, 2, 4))
+            _put(s, x, top - 2, (150, 108, 64))
+    return s
+
+
+def bonewall_tile(rnd):
+    """Knochenmauer: helle Knochenziegel mit eingemauerten Schädeln (Gruft, Festung)."""
+    s = _bricks(rnd, (206, 198, 172), (64, 58, 54),
+                [(0, 8, [(0, 8), (8, 8)]), (8, 8, [(4, 8), (12, 8)])], chips=1)
+    if rnd.random() < 0.5:
+        sx, sy = rnd.randint(2, 9), rnd.choice((1, 9))
+        pygame.draw.ellipse(s, (232, 228, 210), (sx, sy, 5, 5))
+        _put(s, sx + 1, sy + 2, (40, 36, 34))
+        _put(s, sx + 3, sy + 2, (40, 36, 34))
+        _put(s, sx + 2, sy + 4, (70, 64, 58))
+    return s
+
+
+def timber_tile(rnd):
+    """Fachwerk: heller Putz mit dunklen Balken (Dorfhäuser)."""
+    base = rnd.choice(((226, 214, 184), (220, 208, 176), (230, 218, 190)))
+    s = noise_tile(base, rnd, specks=14, spread=8)
+    beam, hi, dk = (96, 64, 38), (138, 98, 60), (58, 38, 26)
+    for x0 in (0, TW - 3):
+        s.fill(beam, (x0, 0, 3, TH))
+        s.fill(hi, (x0, 0, 1, TH))
+        s.fill(dk, (x0 + 2, 0, 1, TH))
+    for y0 in (0, TH - 2):
+        s.fill(beam, (0, y0, TW, 2))
+    if rnd.random() < 0.6:
+        a, b = ((3, TH - 3), (TW - 4, 2)) if rnd.random() < 0.5 else (((TW - 4, TH - 3), (3, 2)))
+        pygame.draw.line(s, beam, a, b, 2)
+    return s
+
+
+def glass_tile(rnd):
+    """Buntglasfenster (Deko, sitzt in einer Wand)."""
+    s = pygame.Surface((TW, TH), pygame.SRCALPHA)
+    s.fill((70, 70, 88, 255))
+    s.fill((12, 12, 26, 255), (2, 1, TW - 4, TH - 2))
+    cols = ((196, 48, 60), (60, 92, 196), (224, 182, 60), (60, 164, 100), (160, 80, 200))
+    for px in (3, 9):
+        for py in (2, 6, 10):
+            c = rnd.choice(cols)
+            s.fill(c, (px, py, 4, 3))
+            _put(s, px, py, shade(c, 60))
+    return s
+
+
+def carpet_tile(rnd):
+    """Roter Teppich mit Goldrand (Deko, liegt auf dem Boden)."""
+    s = pygame.Surface((TW, TH), pygame.SRCALPHA)
+    s.fill((150, 30, 44), (0, TH - 3, TW, 3))
+    s.fill((226, 180, 70), (0, TH - 3, TW, 1))
+    s.fill((96, 18, 30), (0, TH - 1, TW, 1))
+    for x in (3, 8, 13):
+        _put(s, x, TH - 2, (226, 180, 70))
+    return s
+
+
 # ----------------------------------------------------------------- Zuordnung
 # Zeichen: (Funktion(rnd) -> Kachel, Anzahl Varianten). Wird im Spiel ausgewürfelt und im Editor gezeigt.
 TILE_GENERATORS = {
@@ -580,6 +666,9 @@ TILE_GENERATORS = {
     "y": (gem_tile, 3), "H": (embers_tile, 4), "a": (cactus_tile, 2),
     "f": (tallgrass_tile, 4), "s": (flowers_tile, 5), "l": (lantern_tile, 1), "v": (bones_tile, 3),
     "z": (fence_tile, 1), "u": (banner_tile, 4),
+    # --- Weltreise
+    "1": (mud_tile, 4), "2": (reeds_tile, 4), "3": (bonewall_tile, 4), "4": (timber_tile, 3),
+    "Y": (glass_tile, 3), "8": (carpet_tile, 2),
 }
 
 # Kantenfarben: Licht oben, Schatten an freien Seiten
@@ -587,12 +676,14 @@ EDGE_HL = {"S": (178, 176, 190), "B": (214, 156, 124), "L": (200, 156, 104), "M"
            "Q": (240, 222, 168), "N": (255, 255, 255), "G": (156, 162, 184), "I": (240, 252, 255),
            "K": (176, 166, 154), "A": (132, 96, 196), "P": (255, 255, 255), "m": (190, 202, 220),
            "g": (255, 244, 170), "t": (224, 124, 92), "e": (150, 148, 166), "w": (255, 255, 255),
-           "k": (96, 84, 96), "h": (244, 220, 130), "y": (180, 244, 255)}
+           "k": (96, 84, 96), "h": (244, 220, 130), "y": (180, 244, 255),
+           "1": (112, 106, 70), "3": (240, 234, 214), "4": (250, 240, 214)}
 EDGE_DARK = {"S": (36, 34, 46), "B": (36, 34, 46), "L": (36, 34, 46), "M": (40, 50, 44),
              "Q": (160, 128, 78), "N": (150, 172, 204), "G": (28, 30, 42), "I": (92, 142, 198),
              "K": (38, 34, 40), "A": (8, 6, 14), "P": (170, 172, 192), "m": (44, 50, 64),
              "g": (130, 88, 18), "t": (84, 30, 26), "e": (44, 42, 58), "w": (176, 196, 226),
-             "k": (20, 16, 20), "h": (130, 92, 34), "y": (24, 60, 120)}
+             "k": (20, 16, 20), "h": (130, 92, 34), "y": (24, 60, 120),
+             "1": (36, 32, 18), "3": (60, 54, 50), "4": (60, 40, 26)}
 
 # Farben der Minimap im Editor
 MINI_COL = {"D": (112, 150, 70), "S": (118, 116, 130), "C": (70, 68, 96), "B": (170, 90, 70), "L": (160, 116, 74),
@@ -605,7 +696,9 @@ MINI_COL = {"D": (112, 150, 70), "S": (118, 116, 130), "C": (70, 68, 96), "B": (
             "e": (110, 110, 126), "w": (240, 244, 252), "k": (120, 50, 30), "h": (218, 182, 78),
             "y": (80, 180, 220), "H": (190, 70, 30), "a": (70, 150, 70), "f": (84, 160, 64),
             "s": (240, 100, 130), "l": (255, 210, 110), "v": (226, 222, 204), "z": (140, 98, 60),
-            "u": (176, 36, 48)}
+            "u": (176, 36, 48),
+            "1": (74, 70, 44), "2": (110, 138, 70), "3": (206, 198, 172), "4": (226, 214, 184),
+            "Y": (160, 80, 200), "8": (150, 30, 44)}
 
 
 # ----------------------------------------------------------------- Vorschau im Editor

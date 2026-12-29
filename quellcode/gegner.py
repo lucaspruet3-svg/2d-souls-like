@@ -14,6 +14,17 @@ import pygame
 
 from .animation import AnimData, Animator, DEFAULT_FRAME_MS, load_gif
 
+POISE_RESET = 180          # Frames ohne Treffer, bis die Haltung wieder voll ist
+FLASH_FRAMES = 6           # so lange blitzt ein getroffener Gegner auf
+
+
+def _flashed(img, frames):
+    if frames <= 0:
+        return img
+    img = img.copy()
+    img.fill((90, 90, 90), special_flags=pygame.BLEND_RGB_ADD)
+    return img
+
 
 # ==================================================================================================
 # ehemals enemy2.py
@@ -220,6 +231,8 @@ class Enemy2:
     AUTO_CENTER = ENEMY2_AUTO_CENTER
     FOOT_OFFSET = ENEMY2_FOOT_OFFSET
     MAX_HP = ENEMY2_HP
+    MAX_POISE = 40                          # so viel Schaden hält er aus, ohne zu zucken
+    SOULS = 100
     ATTACKS = ATTACKS
     CHAIN = {"attack1": "attack2"}         # welcher Schlag auf welchen folgen kann
     COMBO_CHANCE = None                    # None = ENEMY2_COMBO_CHANCE
@@ -257,6 +270,7 @@ class Enemy2:
         self.facing = -1
         self.on_ground = False
         self.hp = self.MAX_HP
+        self.poise, self.poise_timer, self.flash = self.MAX_POISE, 0, 0
         self.state = "idle"
         self.attack_key = "attack1"
         self.hit_done = False
@@ -311,6 +325,12 @@ class Enemy2:
             self.vx = 0
             self.anim.play("dead", loop=False, restart=True)
             return "dead"
+        self.flash = FLASH_FRAMES
+        self.poise -= damage
+        self.poise_timer = POISE_RESET
+        if self.poise > 0:                       # Haltung hält: Schaden ja, Unterbrechung nein
+            return "hit"
+        self.poise = self.MAX_POISE
         self.state = "hurt"
         self.vx = direction * 2.0
         self.anim.play("hurt", loop=False, restart=True)
@@ -343,7 +363,7 @@ class Enemy2:
         alive = player.state != "dead"
 
         # Merken, ob der Spieler gerade ausholt (einmal pro Schlag entscheiden, ob geblockt wird)
-        attacking = player.state == "attack"
+        attacking = player.state in ("attack", "airattack")
         if attacking and not self.prev_player_attack:
             self.block_planned = self.rnd.random() < ENEMY2_BLOCK_CHANCE
         self.prev_player_attack = attacking
@@ -402,7 +422,15 @@ class Enemy2:
                 self.state = "idle"
                 self.cooldown = self.COOLDOWN
 
+    def _tick_poise(self):
+        self.flash = max(0, self.flash - 1)
+        if self.poise_timer > 0:
+            self.poise_timer -= 1
+            if self.poise_timer == 0:
+                self.poise = self.MAX_POISE
+
     def update(self, player, solids, dt_ms):
+        self._tick_poise()
         self.cooldown = max(0, self.cooldown - 1)
         if self.state == "dead":
             self.vx = 0
@@ -457,6 +485,7 @@ class Enemy2:
         flipped = (self.facing < 0) == self.FACES_RIGHT
         if flipped:
             img = pygame.transform.flip(img, True, False)
+        img = _flashed(img, self.flash)
         shift = self.center_dx if flipped else -self.center_dx
         r = img.get_rect(midbottom=(round(self.rect.centerx + shift) - cam_x,
                                     self.rect.bottom + self.foot_offset - cam_y))
@@ -563,6 +592,9 @@ class Enemy:
         dead    tot (bleibt liegen, kommt zurück wenn der Spieler wiederbelebt wird)
     """
 
+    MAX_POISE = 30
+    SOULS = 60
+
     def __init__(self, x, y, anims):
         self.spawn = (x, y)
         self.rect = pygame.Rect(0, 0, ENEMY_HITBOX_W, ENEMY_HITBOX_H)
@@ -583,6 +615,7 @@ class Enemy:
         self.facing = -1
         self.on_ground = False
         self.hp = ENEMY_HP
+        self.poise, self.poise_timer, self.flash = self.MAX_POISE, 0, 0
         self.state = "idle"
         self.cooldown = 0
         self.hit_done = False
@@ -604,6 +637,12 @@ class Enemy:
             self.vx = 0
             self.anim.play("death", loop=False, restart=True)
         else:
+            self.flash = FLASH_FRAMES
+            self.poise -= damage
+            self.poise_timer = POISE_RESET
+            if self.poise > 0:
+                return
+            self.poise = self.MAX_POISE
             self.state = "hit"
             self.vx = direction * 2.0
             self.anim.play("hit", loop=False, restart=True)
@@ -639,6 +678,11 @@ class Enemy:
 
     def update(self, player, solids, dt_ms):
         self.cooldown = max(0, self.cooldown - 1)
+        self.flash = max(0, self.flash - 1)
+        if self.poise_timer > 0:
+            self.poise_timer -= 1
+            if self.poise_timer == 0:
+                self.poise = self.MAX_POISE
 
         if self.state == "dead":
             self.vx = 0
@@ -697,6 +741,7 @@ class Enemy:
         img = self.anim.frame
         if (self.facing < 0) == ENEMY_SPRITE_FACES_RIGHT:
             img = pygame.transform.flip(img, True, False)
+        img = _flashed(img, self.flash)
         r = img.get_rect(midbottom=(self.rect.centerx - cam_x, self.rect.bottom + self.foot_offset - cam_y))
         surface.blit(img, r)
 
@@ -808,6 +853,8 @@ class Werewolf(Enemy2):
     COOLDOWN = WEREWOLF_COOLDOWN
     PATROL_RANGE = WEREWOLF_PATROL_RANGE
     WALK_SPEED = WEREWOLF_WALK_SPEED
+    MAX_POISE = 60
+    SOULS = 150
 
     def __init__(self, x, y, anims):
         super().__init__(x, y, anims)
@@ -844,6 +891,7 @@ class Werewolf(Enemy2):
 
     def update(self, player, solids, dt_ms):
         if self.state == "leap":
+            self._tick_poise()
             self.cooldown = max(0, self.cooldown - 1)
             self._leap_logic(player)
             self._physics(solids)
@@ -890,3 +938,52 @@ class Werewolf(Enemy2):
         else:
             self.anim.play("run" if self.vx else "idle")
         self.state = "chase" if self.vx else "idle"
+
+
+# ==================================================================================================
+# Boss: Alpha-Werwolf
+# ==================================================================================================
+BOSS_SCALE = 1.5
+BOSS_TINT = (255, 150, 150)        # rötlich, damit man ihn vom normalen Werwolf unterscheidet
+
+
+def load_boss_animations(werewolf):
+    """Baut die Boss-Bilder aus den Werwolf-Bildern (größer, rötlich). None ohne Werwolf-Dateien."""
+    if not werewolf:
+        return None
+
+    def big(f):
+        img = pygame.transform.scale(f, (round(f.get_width() * BOSS_SCALE), round(f.get_height() * BOSS_SCALE)))
+        img.fill(BOSS_TINT, special_flags=pygame.BLEND_RGB_MULT)
+        return img
+
+    anims = AnimSet({k: AnimData([big(f) for f in a.frames], list(a.durations)) for k, a in werewolf.items()})
+    anims.real = werewolf.real
+    return anims
+
+
+class Boss(Werewolf):
+    """Viel Leben, hohe Haltung; unter halbem Leben greift er schneller und öfter an."""
+    NAME = "Der Alpha"
+    HITBOX = (110, 72)
+    MAX_HP = 600
+    MAX_POISE = 120
+    SOULS = 3000
+    PATROL_RANGE = 60
+
+    @property
+    def enraged(self):
+        return self.hp <= self.MAX_HP // 2
+
+    @property
+    def COOLDOWN(self):
+        return 20 if self.enraged else 45
+
+    @property
+    def COMBO_CHANCE(self):
+        return 0.9 if self.enraged else 0.55
+
+    def update(self, player, solids, dt_ms):
+        super().update(player, solids, dt_ms)
+        if self.rect.top > self.spawn[1] + 200 and self.state != "dead":    # von der Arena gefallen
+            self.respawn()

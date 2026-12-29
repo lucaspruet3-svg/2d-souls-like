@@ -41,13 +41,13 @@ MIN_W, MAX_W = 20, 400
 MIN_H, MAX_H = 12, 60
 
 # ----------------------------------------------------------------- Zonen
-AREAS = [("cave", "Höhle"), ("forest", "Wald"), ("custom", "Eigenes")]
+AREAS = [("cave", "Höhle"), ("forest", "Wald"), ("swamp", "Sumpf"), ("village", "Dorf"), ("frost", "Frostpass"),
+         ("fortress", "Festung"), ("volcano", "Feuerreich"), ("sky", "Himmelstempel"), ("custom", "Eigenes")]
 AREA_IDS = [a for a, _ in AREAS]
 AREA_NAMES = dict(AREAS)
-AREA_FILES = {"cave": DATA_DIR / "level_cave.json",
-              "forest": DATA_DIR / "level_forest.json",
-              "custom": DATA_DIR / "custom_level.json"}
-AREA_TITLES = {"cave": "Die Höhle", "forest": "Der Wald", "custom": "Mein Level"}
+AREA_FILES = {a: DATA_DIR / f"level_{a}.json" for a in AREA_IDS}
+AREA_FILES["custom"] = DATA_DIR / "custom_level.json"
+AREA_TITLES = {"cave": "Die Höhle", "forest": "Der Wald", "swamp": "Der Sumpf", "village": "Das verlassene Dorf", "frost": "Der Frostpass", "fortress": "Die Festung", "volcano": "Das Feuerreich", "sky": "Der Himmelstempel", "custom": "Mein Level"}
 SAVE_FILE = AREA_FILES["custom"]                 # (alter Name, falls andere Dateien ihn noch brauchen)
 
 # ----------------------------------------------------------------- Blöcke
@@ -98,14 +98,21 @@ BLOCKS = [
     ("v", "Knochen", False),
     ("z", "Zaun", False),
     ("u", "Banner", False),
+    # --- Weltreise
+    ("1", "Schlamm", True),
+    ("2", "Schilf", False),
+    ("3", "Knochenmauer", True),
+    ("4", "Fachwerk", True),
+    ("Y", "Buntglas", True),
+    ("8", "Teppich", False),
 ]
 # Gruppen für das Panel im Editor (Reihenfolge = Anzeige). Jedes Zeichen aus BLOCKS sollte genau einmal vorkommen.
 BLOCK_GROUPS = [
-    ("Natur (fest)", ["D", "S", "C", "O", "M", "Q", "N", "I", "A", "k", "e", "w", "y"]),
-    ("Bauen (fest)", ["B", "L", "G", "K", "P", "m", "g", "t", "h"]),
+    ("Natur (fest)", ["D", "S", "C", "O", "M", "Q", "N", "I", "A", "k", "e", "w", "y", "1"]),
+    ("Bauen (fest)", ["B", "L", "G", "K", "P", "m", "g", "t", "h", "3", "4", "Y"]),
     ("Schaden !", ["T", "F", "R", "X", "H", "a"]),
     ("Flüssigkeit, Wand", ["W", "U"]),
-    ("Deko (nicht fest)", ["V", "Z", "J", "E", "f", "s", "l", "v", "z", "u"]),
+    ("Deko (nicht fest)", ["V", "Z", "J", "E", "f", "s", "l", "v", "z", "u", "2", "8"]),
 ]
 # Kurzinfo in der Statusleiste, wenn der Block gewählt ist
 BLOCK_INFO = {
@@ -139,7 +146,7 @@ SOLID = {c for c, _, solid in BLOCKS if solid}
 VALID = {c for c, _, _ in BLOCKS} | {"."}
 HAZARDS = {"T": 15, "F": 18, "R": 30, "X": 20, "H": 10, "a": 12}     # Schaden pro Berührung
 NO_EXTEND = {"T", "F", "R", "X", "H", "a", "W", "V", "Z", "J", "E",
-             "f", "s", "l", "v", "z", "u"}                          # diese Blöcke werden beim Vergrößern nicht fortgesetzt
+             "f", "s", "l", "v", "z", "u", "2", "8"}                          # diese Blöcke werden beim Vergrößern nicht fortgesetzt
 
 # ----------------------------------------------------------------- Objekte
 # (Typ, Name)
@@ -148,6 +155,7 @@ OBJECTS = [
     ("werewolf", "Werwolf"),
     ("enemy", "Gegner 1"),
     ("enemy2", "Gegner 2"),
+    ("boss", "Boss (Alpha-Werwolf)"),
     ("fire", "Lagerfeuer"),
     ("tree", "Baum (Deko)"),
     ("exit", "Ausgang"),

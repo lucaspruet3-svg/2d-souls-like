@@ -83,12 +83,12 @@ BG_PANEL, TEXT, DIM, GOLD = (30, 33, 44), (226, 226, 232), (130, 134, 150), (235
 BTN, BTN_HOT = (48, 53, 72), (66, 74, 104)
 SKY_COL = {"day": (122, 178, 232), "dusk": (206, 132, 112), "night": (20, 24, 48)}
 CAVE_COL = (30, 32, 46)
-OBJ_COL = {"player": (80, 200, 120), "werewolf": (214, 72, 62), "enemy": (232, 152, 60),
+OBJ_COL = {"player": (80, 200, 120), "werewolf": (214, 72, 62), "boss": (150, 30, 160), "enemy": (232, 152, 60),
            "enemy2": (172, 104, 222), "fire": (255, 150, 50), "tree": (58, 140, 70),
            "exit": (80, 220, 140), "torch": (240, 170, 70), "crystal_blue": (90, 150, 255),
            "crystal_violet": (165, 105, 255), "crystal_teal": (70, 225, 195), "mushroom": (200, 56, 50),
            "stalactite": (130, 128, 160), "dusk": (120, 110, 200)}
-OBJ_LETTER = {"player": "S", "werewolf": "W", "enemy": "1", "enemy2": "2"}
+OBJ_LETTER = {"player": "S", "werewolf": "W", "enemy": "1", "enemy2": "2", "boss": "B"}
 BLOCK_ORDER = [c for c, _, _ in BLOCKS] + ["."]
 OBJECT_ORDER = [t for t, _ in OBJECTS]
 BLOCK_NAMES = {c: n for c, n, _ in BLOCKS}
@@ -770,13 +770,13 @@ class Editor:
                 continue
             if solid(x, y) and typ != "torch":
                 bad(o, "Objekt steckt in einem Block")
-            elif t[y][x] in HAZARDS and typ in ("player", "enemy", "enemy2", "werewolf", "fire"):
+            elif t[y][x] in HAZARDS and typ in ("player", "enemy", "enemy2", "werewolf", "boss", "fire"):
                 bad(o, "Objekt steht in Schadensblock")
             elif typ == "torch" and not (solid(x - 1, y) or solid(x + 1, y)):
                 bad(o, "Fackel ohne Wand daneben")
             elif typ == "stalactite" and not solid(x, y - 1):
                 bad(o, "Stalaktit hängt nicht an einer Decke")
-            elif typ in ("player", "enemy", "enemy2", "werewolf", "fire", "tree", "mushroom") \
+            elif typ in ("player", "enemy", "enemy2", "werewolf", "boss", "fire", "tree", "mushroom") \
                     and not any(solid(x, y + k) for k in range(1, 9)):
                 bad(o, "Objekt schwebt (kein Boden darunter)")
         if not notes:

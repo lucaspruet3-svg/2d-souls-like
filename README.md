@@ -1,10 +1,14 @@
 # 2D Souls-like
 
-```
-pip install -r requirements.txt
-python main.py                 # Spiel
-python editor.py swamp         # Level-Editor
-```
+## In VS Code starten
+
+1. ZIP des Projekts herunterladen und vollständig entpacken.
+2. Den entpackten Ordner in VS Code öffnen. Am einfachsten `Spiel.code-workspace` doppelklicken.
+3. Links **Ausführen und Debuggen** öffnen, **Spiel starten** auswählen und `F5` drücken.
+
+Alternativ `spiel_es_einfach.py` öffnen und **Python-Datei ausführen** wählen. Das Skript meldet verständlich, wenn Python 3.11 oder ein Paket fehlt. Unter Windows kannst du auch `Spiel starten.cmd` doppelklicken; es installiert fehlende Pakete aus `requirements.txt` und startet danach das Spiel.
+
+Für den Editor in VS Code **Level-Editor starten** wählen. Ein Gebiet direkt öffnen: `python editor.py swamp`.
 
 Gebiete: Höhle -> Wald -> Sumpf -> Dorf -> Frostpass -> Festung -> Feuerreich -> Himmelstempel (Boss).
 

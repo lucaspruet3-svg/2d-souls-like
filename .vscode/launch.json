@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Spiel starten",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/spiel_es_einfach.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Level-Editor starten",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/editor.py",
+            "args": ["cave"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

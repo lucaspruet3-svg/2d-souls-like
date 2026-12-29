@@ -1,0 +1,104 @@
+{
+    "folders": [
+        {
+            "path": ".",
+            "name": "Spiel"
+        }
+    ],
+    "settings": {
+        "files.exclude": {
+            "**/__pycache__": true
+        },
+        "files.encoding": "utf8",
+        "python.analysis.extraPaths": [
+            "${workspaceFolder}"
+        ],
+        "editor.rulers": [
+            120
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python"
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Spiel starten (Menü)",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal"
+            },
+            {
+                "name": "Spiel: Höhle",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "args": [
+                    "--area=cave"
+                ]
+            },
+            {
+                "name": "Spiel: Wald",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "args": [
+                    "--area=forest"
+                ]
+            },
+            {
+                "name": "Spiel: Eigenes Level",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "args": [
+                    "--area=custom"
+                ]
+            },
+            {
+                "name": "Editor: Höhle",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/editor.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "args": [
+                    "cave"
+                ]
+            },
+            {
+                "name": "Editor: Wald",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/editor.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "args": [
+                    "forest"
+                ]
+            },
+            {
+                "name": "Editor: Eigenes Level",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/editor.py",
+                "cwd": "${workspaceFolder}",
+                "console": "integratedTerminal",
+                "args": [
+                    "custom"
+                ]
+            }
+        ]
+    }
+}

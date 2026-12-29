@@ -1,8 +1,11 @@
-"""Startet das Spiel: python main.py  [--area=cave|forest|swamp|village|frost|fortress|volcano|sky|custom]"""
+"""Startet das Spiel:  python main.py   (auch: --area=cave|forest|custom  oder  --custom)"""
 import os
+import sys
 from pathlib import Path
 
-os.chdir(Path(__file__).resolve().parent)          # damit "assets/..." immer gefunden wird
+ROOT = Path(__file__).resolve().parent
+os.chdir(ROOT)                      # Pfade wie "assets/..." beziehen sich auf den Spielordner
+sys.path.insert(0, str(ROOT))
 
 from quellcode.hauptspiel import main
 

@@ -82,7 +82,7 @@
    "y": 23
   },
   {
-   "type": "werewolf",
+   "type": "enemy2",
    "x": 46,
    "y": 23
   },
@@ -97,7 +97,7 @@
    "y": 23
   },
   {
-   "type": "werewolf",
+   "type": "enemy2",
    "x": 128,
    "y": 7
   },
@@ -107,7 +107,7 @@
    "y": 7
   },
   {
-   "type": "werewolf",
+   "type": "enemy2",
    "x": 172,
    "y": 23
   },
@@ -157,12 +157,12 @@
    "y": 12
   },
   {
-   "type": "werewolf",
+   "type": "enemy2",
    "x": 226,
    "y": 23
   },
   {
-   "type": "werewolf",
+   "type": "enemy2",
    "x": 240,
    "y": 23
   },

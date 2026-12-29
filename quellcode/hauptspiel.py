@@ -55,6 +55,7 @@ from .gegner import (
     Boss, Enemy, Enemy2, Werewolf, load_boss_animations, load_enemy2_animations, load_enemy_animations,
     load_werewolf_animations,
 )
+from .biome_monsters import BiomeEnemy, MONSTER_BY_AREA, load_biome_monster_animations
 from .level import build_area, load_level
 from .leveldaten import AREA_IDS
 from . import spielstand
@@ -820,6 +821,7 @@ def main():
     enemy_anims = load_enemy_animations()
     enemy2_anims = load_enemy2_animations()      # None, wenn keine Dateien in assets/enemy2 liegen
     werewolf_anims = load_werewolf_animations()  # None, wenn keine Dateien in assets/werewolf liegen
+    biome_monster_anims = load_biome_monster_animations()
     boss_anims = load_boss_animations(werewolf_anims)
     player = Player(100, 200, anims)
 
@@ -836,8 +838,13 @@ def main():
         for x, y in getattr(lv, "enemy_spawns", []):
             out.append(Enemy(x, y, enemy_anims))
             merke("enemy", x, y)
-        for x, y in getattr(lv, "enemy2_spawns", []):          # ohne Dateien erscheint ersatzweise Gegner 1
-            out.append(Enemy2(x, y, enemy2_anims) if enemy2_anims else Enemy(x, y, enemy_anims))
+        biome = MONSTER_BY_AREA.get(getattr(lv, "name", ""))
+        biome_anims = biome_monster_anims.get(biome)
+        for x, y in getattr(lv, "enemy2_spawns", []):
+            if biome and biome_anims:
+                out.append(BiomeEnemy(x, y, biome_anims, biome))
+            else:                                         # Ohne optionales Pack bleibt Gegner 2 erhalten.
+                out.append(Enemy2(x, y, enemy2_anims) if enemy2_anims else Enemy(x, y, enemy_anims))
             merke("enemy2", x, y)
         for x, y in getattr(lv, "werewolf_spawns", []):        # ohne Werwolf-Dateien: Gegner 2, sonst Gegner 1
             if werewolf_anims:

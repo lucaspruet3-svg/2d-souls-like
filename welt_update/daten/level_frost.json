@@ -1,167 +1,156 @@
 {
- "w": 260,
- "h": 34,
+ "w": 136,
+ "h": 28,
  "sky": "night",
  "bg": "forest",
  "dark": 0,
  "title": "Der Frostpass",
  "tiles": [
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  "...............................................................................................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.......................................",
-  ".............................................................................................................IIII..............................................................................IIIIIIIIIIIIIIIIIIIIIIIIIIIIII.......................................",
-  "..................................................................NNNNNNNNNN...NNNNNNNNNNNNNNNNNNNNNN.IIII..........IIII..........IIII.NNNNNNNNNNNN............................................IIIIIIIIIIIIIIIIIIIIIIIIIIIIII.......................................",
-  "..................................................................SSSSSSSSSS...SSSSSSSSSSSSSSSSSSSSSS......................IIII........SSSSSSSSSSSS............................................IIIIIIIIIIIIIIIIIIIIIIIIIIIIII.......................................",
-  "..................................................................SSSSSSSSSSFFFSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSS............................................IIIIIIIIIIIIIIIIIIIIIIIIIIIIII.......................................",
-  "......................................................NNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSNNNNNN......................................IIIIIIIIIIIIIIIIIIIIIIIIIIIIII.......................................",
-  "......................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSS......................................IIIIIIIIIIIIIIIIIIIIIIIIIIIIII.......................................",
-  "......................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSS...........................................................................................................",
-  "............................................NNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSSNNNNNNNN...................................................................................................",
-  "............................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSSSSSSSSSS...................................................................................................",
-  "............................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSSSSSSSSSS...................................................................................................",
-  "..................................NNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNN...............................................................................",
-  "..................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS...............................................................................",
-  "..................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................FF........FF.................................................",
-  "NNNNNNNNNNNNNNNN...NNNNNN...NNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.II.NNNNNNNNNNNNNNNNNNNNNNNNN",
-  "SSSSSSSSSSSSSSSS...SSSSSS...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....SSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSFFFSSSSSSFFFSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSFFFFSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "............................................IIIIIIII..............IIIIIIII.......NNNNNNN..............................IIIIIII...........",
+  "............................IIIIIIII........IIIIIIII..............IIIIIIII.......NNNNNNN................IIIIIIII......IIIIIII...........",
+  "............................IIIIIIII....................................................................IIIIIIII........................",
+  ".......................FFF..............................FFF....................................FFF............................FFF.......",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....NNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN....NNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNFFFFNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
  ],
  "objects": [
   {
-   "type": "exit",
-   "x": 1,
-   "y": 27,
-   "to": "village"
-  },
-  {
    "type": "player",
    "x": 6,
-   "y": 27
+   "y": 21
   },
   {
-   "type": "fire",
-   "x": 10,
-   "y": 27
-  },
-  {
-   "type": "crystal_blue",
-   "x": 13,
-   "y": 27
+   "type": "enemy2",
+   "x": 17,
+   "y": 21
   },
   {
    "type": "enemy2",
    "x": 40,
-   "y": 24
-  },
-  {
-   "type": "crystal_teal",
-   "x": 49,
    "y": 21
   },
   {
    "type": "enemy2",
-   "x": 60,
-   "y": 18
+   "x": 54,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 78,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 94,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 116,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 128,
+   "y": 21
   },
   {
    "type": "fire",
-   "x": 64,
-   "y": 18
-  },
-  {
-   "type": "enemy2",
-   "x": 95,
-   "y": 15
-  },
-  {
-   "type": "enemy2",
-   "x": 142,
-   "y": 15
+   "x": 8,
+   "y": 21
   },
   {
    "type": "fire",
-   "x": 145,
-   "y": 15
+   "x": 45,
+   "y": 21
   },
   {
-   "type": "enemy2",
-   "x": 174,
-   "y": 24
+   "type": "fire",
+   "x": 82,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 119,
+   "y": 21
   },
   {
    "type": "crystal_blue",
-   "x": 178,
-   "y": 24
-  },
-  {
-   "type": "stalactite",
-   "x": 195,
+   "x": 38,
    "y": 21
   },
   {
-   "type": "stalactite",
-   "x": 201,
+   "type": "crystal_blue",
+   "x": 62,
    "y": 21
   },
   {
-   "type": "stalactite",
-   "x": 207,
+   "type": "crystal_blue",
+   "x": 90,
    "y": 21
   },
   {
-   "type": "stalactite",
-   "x": 213,
+   "type": "crystal_blue",
+   "x": 113,
    "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 196,
-   "y": 27
-  },
-  {
-   "type": "enemy2",
-   "x": 215,
-   "y": 27
-  },
-  {
-   "type": "crystal_violet",
-   "x": 204,
-   "y": 27
-  },
-  {
-   "type": "fire",
-   "x": 226,
-   "y": 27
-  },
-  {
-   "type": "enemy2",
-   "x": 241,
-   "y": 27
   },
   {
    "type": "crystal_teal",
-   "x": 240,
-   "y": 27
+   "x": 53,
+   "y": 21
+  },
+  {
+   "type": "crystal_teal",
+   "x": 99,
+   "y": 21
+  },
+  {
+   "type": "stalactite",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "stalactite",
+   "x": 76,
+   "y": 4
+  },
+  {
+   "type": "stalactite",
+   "x": 125,
+   "y": 4
   },
   {
    "type": "exit",
-   "x": 248,
-   "y": 27,
+   "x": 1,
+   "y": 21,
+   "to": "village"
+  },
+  {
+   "type": "exit",
+   "x": 132,
+   "y": 21,
    "to": "fortress"
   }
  ]

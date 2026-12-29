@@ -1,185 +1,156 @@
 {
- "w": 270,
- "h": 32,
- "sky": "day",
+ "w": 132,
+ "h": 28,
+ "sky": "night",
  "bg": "cave",
- "dark": 140,
+ "dark": 105,
  "title": "Die Festung",
  "tiles": [
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGYGGGGGYGGGGGYGGGGGYGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG........................J.......J.......J.....J....33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG........................J.......J.......J.....J....33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...................................................33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...................................................33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGYGGGGGYGGGGGYGGGGGYGGGGGYGGGGGYGGGGGYGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...................................................33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGYGGGGGYGGGGGYGGGGGYGGGGGYGGGGGYGGGGGYGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...................................................33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...........GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333......u.....u...GG....u...u...GG....u.....u...........",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...........GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333................GG............GG......................",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333................GG............GG......................",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....................GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG33333333333333333333333333333333333333333333333333333333333333333................GG............GG......................",
-  "..............u.....J.........GG........u....J......u.......GG......................................GGGGGGGGG..........................................33333333333333333333333333333333333333333333333333333333333333333................GG............GG......................",
-  "....................J.........GG.............J..............GG.........................................................................................33333333333333333333333333333333333333333333333333333333333333333......................................................",
-  "....................J.........GG.............J..............GG.........................................................................................33333333333333333333333333333333333333333333333333333333333333333......................................................",
-  "..............................GG.............J..............GG.................................................GGGGGGGGG...............................Z...............................................................Z......................................................",
-  "..............................................................................................................................................................................................................................................................................",
-  "..............................................................................................................................................................................................................................................................................",
-  "....................................................................................................GGGGGGGGG.................................................................................................................................................................",
-  "..............................................................................................................................................................................................................................................................................",
-  ".............................................................................................................GG...............................................................................................................................................................",
-  ".............................................................................................................GG.............................................v..v..v..FF..v......v...FF.......v..v..FF....vv.vv.....v........888888888888888888888888888888888888888888........",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG...GGG..GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGRRRRRRRRRRRRRRGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGRRRRRRRRRRRRRRGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................................................................................................",
+  "....................................................GGGGGGGG....................GGGGGGGG........GGGGGGGG............................",
+  "................GGGGGGG..............GGGGGGGG.......GGGGGGGG.....GGGG...........GGGGGGGG........GGGGGGGG.....GGGG...................",
+  "................GGGGGGG...GGGG.......GGGGGGGG....................GGGG........................................GGGG...................",
+  "..........................GGGG.FFF...............................GGGG...FFF..................................GGGG...FFF.............",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFFFFGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
  ],
  "objects": [
   {
+   "type": "player",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 49,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 64,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 76,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 91,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 106,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 120,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 48,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 88,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 120,
+   "y": 21
+  },
+  {
+   "type": "torch",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "torch",
+   "x": 55,
+   "y": 14
+  },
+  {
+   "type": "torch",
+   "x": 99,
+   "y": 14
+  },
+  {
+   "type": "torch",
+   "x": 123,
+   "y": 14
+  },
+  {
+   "type": "crystal_violet",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 70,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 113,
+   "y": 21
+  },
+  {
    "type": "exit",
    "x": 1,
-   "y": 23,
+   "y": 21,
    "to": "frost"
   },
   {
-   "type": "player",
-   "x": 6,
-   "y": 23
-  },
-  {
-   "type": "fire",
-   "x": 10,
-   "y": 23
-  },
-  {
-   "type": "torch",
-   "x": 29,
-   "y": 16
-  },
-  {
-   "type": "torch",
-   "x": 32,
-   "y": 16
-  },
-  {
-   "type": "torch",
-   "x": 59,
-   "y": 16
-  },
-  {
-   "type": "torch",
-   "x": 62,
-   "y": 16
-  },
-  {
-   "type": "enemy2",
-   "x": 26,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 46,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 88,
-   "y": 23
-  },
-  {
-   "type": "fire",
-   "x": 93,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 128,
-   "y": 7
-  },
-  {
-   "type": "enemy2",
-   "x": 138,
-   "y": 7
-  },
-  {
-   "type": "enemy2",
-   "x": 172,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 188,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 204,
-   "y": 23
-  },
-  {
-   "type": "stalactite",
-   "x": 176,
-   "y": 17
-  },
-  {
-   "type": "stalactite",
-   "x": 192,
-   "y": 17
-  },
-  {
-   "type": "fire",
-   "x": 212,
-   "y": 23
-  },
-  {
-   "type": "torch",
-   "x": 231,
-   "y": 12
-  },
-  {
-   "type": "torch",
-   "x": 234,
-   "y": 12
-  },
-  {
-   "type": "torch",
-   "x": 245,
-   "y": 12
-  },
-  {
-   "type": "torch",
-   "x": 248,
-   "y": 12
-  },
-  {
-   "type": "enemy2",
-   "x": 226,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 240,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 252,
-   "y": 23
-  },
-  {
-   "type": "enemy2",
-   "x": 258,
-   "y": 23
-  },
-  {
    "type": "exit",
-   "x": 266,
-   "y": 23,
+   "x": 128,
+   "y": 21,
    "to": "volcano"
   }
  ]

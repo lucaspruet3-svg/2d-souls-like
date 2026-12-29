@@ -1,45 +1,131 @@
 {
- "w": 250,
- "h": 32,
+ "w": 136,
+ "h": 28,
  "sky": "dusk",
  "bg": "cave",
- "dark": 110,
+ "dark": 105,
  "title": "Das Feuerreich",
  "tiles": [
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "..........................................................................................................................................................................................................................................................",
-  "...................................................................................AAA.........AAA........................................................................................................................................................",
-  "...................................................................AAAAAAAAAAAAA.........AAA.........AAA...kkkkkkkkkkkkkk.................................................................................................................................",
-  "...................................................................kkkkkkkkkkRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRkkkkkkkkkkkkkk.................................................................................................................................",
-  "...................................................................kkkkkkkkkkRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRkkkkkkkkkkkkkk.................................................................................................................................",
-  "...........................................................AAAAAAAAkkkkkkkkkkRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRkkkkkkkkkkkkkkkkkkkkkkkk.......................................................................................................................",
-  "...........................................................kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.......................................................................................................................",
-  "...........................................................kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.......................................................................................................................",
-  "...................................................AAAAAAAAkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.............................................................................................................",
-  "...................................................kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.............................................................................................................",
-  "...................................................kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.............................................................................................................",
-  "kkkkkkkkkkkkkkkkAA...AAA..AAkkkkkkkkkkkkHHHkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkHAAHHAAHHAAHAAkkkkkkkkkkkkHHHkkkkkk.AA.kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkRRRRRRRRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkRRRRRRRRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "............................................kkkkkkkk............AAAAAAAAA.........kkkkkkkk............................AAAAAAAA..........",
+  "..........................AAAAAAAAA.........kkkkkkkk............AAAAAAAAA.........kkkkkkkk............AAAAAAAAA.......AAAAAAAA..........",
+  "..........................AAAAAAAAA...................................................................AAAAAAAAA.........................",
+  "..................HHH...................................HHH.....................................HHH.............................HHH.....",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.....kkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkRRRRRkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
  ],
  "objects": [
+  {
+   "type": "player",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 39,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 55,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 76,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 94,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 116,
+   "y": 21
+  },
+  {
+   "type": "enemy2",
+   "x": 130,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 47,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 85,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 121,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 52,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 90,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 113,
+   "y": 21
+  },
+  {
+   "type": "torch",
+   "x": 35,
+   "y": 14
+  },
+  {
+   "type": "torch",
+   "x": 74,
+   "y": 14
+  },
+  {
+   "type": "torch",
+   "x": 112,
+   "y": 14
+  },
   {
    "type": "exit",
    "x": 1,
@@ -47,78 +133,8 @@
    "to": "fortress"
   },
   {
-   "type": "player",
-   "x": 6,
-   "y": 21
-  },
-  {
-   "type": "fire",
-   "x": 10,
-   "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 34,
-   "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 47,
-   "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 55,
-   "y": 18
-  },
-  {
-   "type": "fire",
-   "x": 72,
-   "y": 12
-  },
-  {
-   "type": "fire",
-   "x": 110,
-   "y": 12
-  },
-  {
-   "type": "enemy2",
-   "x": 115,
-   "y": 12
-  },
-  {
-   "type": "enemy2",
-   "x": 175,
-   "y": 21
-  },
-  {
-   "type": "fire",
-   "x": 196,
-   "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 203,
-   "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 208,
-   "y": 21
-  },
-  {
-   "type": "enemy2",
-   "x": 211,
-   "y": 21
-  },
-  {
-   "type": "crystal_violet",
-   "x": 225,
-   "y": 21
-  },
-  {
    "type": "exit",
-   "x": 238,
+   "x": 132,
    "y": 21,
    "to": "sky"
   }

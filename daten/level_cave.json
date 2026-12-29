@@ -1,236 +1,166 @@
 {
- "w": 156,
+ "w": 136,
  "h": 28,
- "sky": "day",
- "bg": "cave_img",
- "dark": 175,
+ "sky": "night",
+ "bg": "cave",
+ "dark": 120,
  "title": "Die Höhle",
  "tiles": [
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCeCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............................CCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............................CCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............................CCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............................CCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCC..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....SSSSSSSSCCCCCCC..........CCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCC..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....SSSSSSCCCCC..............CCCCCCCCCCCCCCCCCCCCCC",
-  "CCC....CCCCCCCCCCCCCC..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..CCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....SSSSCC...................CCCCCCCCCCC....CCCCCCC",
-  "CCC........................l...CCCCCCCCCCCCCCCCCCCCCCC..CCCC....CCCCCCCCCCCC....CCCCCCCC.....CCCCCCCCCC.C....SSS.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCCCCCCC............CCC......CCC......................CCCC..C....SSC.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCC............................u.................................SSC.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCC..............................................................SSC.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCC..............................................................SSC.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCC..............................................................SSC.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCC.....................................mmm....................SSSSC.....................................CCCCCCC",
-  "CCC............................CCCCCCCCCCCCCCCC................................mm.........mm..............GGGGSC............................................",
-  "CCC.......................................................................................................EJZMSSC...........................................",
-  "CCC.................CC.v...............................................v..................................Ev.MSSSC..........................................",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...................CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.HHHHHHHHHHHHHHHHH.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCARRRRRRRRRRRRRRRRRRRACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAARRRRRRRRRRRRRRRRRAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCAAAAAAAAAAAAAAAAAAACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCkkkCCCCCkkCkCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "........................CCC...............................CCC..............................CCC..........................CCC.............",
+  "........................CCC...............................CCC..............................CCC..........................CCC.............",
+  "........................CCC...............................CCC..............................CCC..........................CCC.............",
+  "........................CCC...............................CCC..............................CCC..........................CCC.............",
+  "........................CCC................................................................CCC..........................................",
+  "...........................................................................................CCC..........................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "........................................................................................................................................",
+  "................................................SSSSSS..................................................................................",
+  "...................................................................................................................SSSSSS...............",
+  ".......................................SSSSSS.........................SSSSSSSS....SSSSSSS...............................................",
+  "..........................SSSSSSSS.....SSSSSS.................SSSSSS............................SSSSSS....SSSSSSSS......................",
+  "..............................................................SSSSSS............................SSSSSS..................................",
+  "...................................................FFF..........FFF................................FFF..................................",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC....CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCRRRRCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
  ],
  "objects": [
   {
    "type": "player",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "fire",
    "x": 8,
    "y": 21
   },
   {
-   "type": "enemy",
-   "x": 56,
+   "type": "fire",
+   "x": 43,
    "y": 21
   },
   {
-   "type": "enemy",
-   "x": 66,
+   "type": "fire",
+   "x": 80,
+   "y": 21
+  },
+  {
+   "type": "fire",
+   "x": 119,
    "y": 21
   },
   {
    "type": "enemy2",
-   "x": 101,
+   "x": 17,
    "y": 21
   },
   {
    "type": "enemy2",
-   "x": 136,
-   "y": 21
-  },
-  {
-   "type": "fire",
-   "x": 13,
-   "y": 21
-  },
-  {
-   "type": "fire",
-   "x": 75,
-   "y": 21
-  },
-  {
-   "type": "fire",
-   "x": 118,
-   "y": 8
-  },
-  {
-   "type": "torch",
-   "x": 3,
-   "y": 15
-  },
-  {
-   "type": "torch",
-   "x": 30,
-   "y": 15
-  },
-  {
-   "type": "torch",
-   "x": 47,
-   "y": 16
-  },
-  {
-   "type": "torch",
-   "x": 105,
-   "y": 10
-  },
-  {
-   "type": "torch",
-   "x": 108,
-   "y": 14
-  },
-  {
-   "type": "torch",
-   "x": 112,
-   "y": 16
-  },
-  {
-   "type": "torch",
-   "x": 148,
-   "y": 16
-  },
-  {
-   "type": "mushroom",
-   "x": 15,
-   "y": 21
-  },
-  {
-   "type": "mushroom",
-   "x": 26,
-   "y": 21
-  },
-  {
-   "type": "mushroom",
-   "x": 52,
-   "y": 21
-  },
-  {
-   "type": "mushroom",
-   "x": 99,
-   "y": 21
-  },
-  {
-   "type": "mushroom",
-   "x": 138,
-   "y": 21
-  },
-  {
-   "type": "stalactite",
-   "x": 57,
-   "y": 13
-  },
-  {
-   "type": "stalactite",
-   "x": 66,
-   "y": 14
-  },
-  {
-   "type": "stalactite",
-   "x": 98,
-   "y": 14
-  },
-  {
-   "type": "stalactite",
-   "x": 115,
-   "y": 5
-  },
-  {
-   "type": "stalactite",
-   "x": 121,
-   "y": 5
-  },
-  {
-   "type": "stalactite",
-   "x": 139,
-   "y": 12
-  },
-  {
-   "type": "stalactite",
-   "x": 144,
-   "y": 12
-  },
-  {
-   "type": "crystal_blue",
    "x": 36,
    "y": 21
   },
   {
-   "type": "crystal_teal",
-   "x": 62,
+   "type": "enemy2",
+   "x": 54,
    "y": 21
   },
   {
-   "type": "crystal_blue",
-   "x": 100,
+   "type": "enemy2",
+   "x": 68,
    "y": 21
   },
   {
-   "type": "crystal_violet",
-   "x": 121,
-   "y": 8
-  },
-  {
-   "type": "crystal_teal",
-   "x": 140,
+   "type": "enemy2",
+   "x": 86,
    "y": 21
   },
   {
-   "type": "crystal_violet",
-   "x": 41,
-   "y": 20
+   "type": "enemy2",
+   "x": 103,
+   "y": 21
   },
   {
-   "type": "crystal_blue",
-   "x": 69,
-   "y": 13
-  },
-  {
-   "type": "crystal_teal",
-   "x": 24,
-   "y": 12
-  },
-  {
-   "type": "crystal_blue",
+   "type": "enemy2",
    "x": 122,
+   "y": 21
+  },
+  {
+   "type": "crystal_blue",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "crystal_blue",
+   "x": 49,
+   "y": 21
+  },
+  {
+   "type": "crystal_blue",
+   "x": 85,
+   "y": 21
+  },
+  {
+   "type": "crystal_blue",
+   "x": 116,
+   "y": 21
+  },
+  {
+   "type": "torch",
+   "x": 20,
    "y": 5
   },
   {
-   "type": "crystal_violet",
-   "x": 94,
-   "y": 13
+   "type": "torch",
+   "x": 47,
+   "y": 5
   },
   {
-   "type": "exit",
-   "x": 154,
-   "y": 21,
-   "to": "forest"
+   "type": "torch",
+   "x": 78,
+   "y": 5
+  },
+  {
+   "type": "torch",
+   "x": 110,
+   "y": 5
   },
   {
    "type": "stalactite",
-   "x": 86,
-   "y": 13
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "stalactite",
+   "x": 60,
+   "y": 4
+  },
+  {
+   "type": "stalactite",
+   "x": 94,
+   "y": 4
+  },
+  {
+   "type": "stalactite",
+   "x": 127,
+   "y": 4
+  },
+  {
+   "type": "exit",
+   "x": 132,
+   "y": 21,
+   "to": "forest"
   }
  ]
 }

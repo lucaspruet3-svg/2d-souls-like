@@ -23,11 +23,11 @@
   "....................................................................................................................................",
   "....................................................................................................................................",
   "....................................................................................................................................",
-  "....................................................................................................................................",
+  ".....................u..u....................................u..u.............u...u.................................................",
   "................tttttttttttttt...........................ttttttttttt.......tttttttttt......................K........................",
-  "..................BBBB..BBBB...............................LLLLLLL...........BBBBBB......................KKK........................",
-  "..................BBBB..BBBB..................LLLLLLL......LLLLLLL...........BBBBBB......LLLLLLL.......KKKKK........................",
-  "..................BBBB..BBBB..........TTT.....LLLLLLL......LLLLLLL...........BBBBBB......LLLLLLL.....KKKKKKKTT......................",
+  "..................BBYB..BYBB...............................LLLLLLL...........BYBBYB......................KKK........................",
+  "..................BBBB..BBBB..................LLLLLLL......LYLLLYL...........BBBBBB......LLLLLLL.......KKKKK........................",
+  "..................BBBB..BBBBl....88...TTT.....LLLLLLL......LLLLLLLl.....88...BBBBBB..l...LLLLLLL..88.KKKKKKKTTl........88...........",
   "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK...KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK...KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
   "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK...KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK...KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
   "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKWWWKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
@@ -152,6 +152,26 @@
    "x": 128,
    "y": 21,
    "to": "frost"
+  },
+  {
+   "type": "crystal_violet",
+   "x": 43,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 70,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 95,
+   "y": 21
+  },
+  {
+   "type": "crystal_violet",
+   "x": 124,
+   "y": 21
   }
  ]
 }

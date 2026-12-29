@@ -12,4 +12,11 @@ Gebiete: Höhle -> Wald -> Sumpf -> Dorf -> Frostpass -> Festung -> Feuerreich -
 - Gegner geben Seelen. Am Lagerfeuer mit 1/2/3 Leben, Ausdauer oder Schaden steigern.
 - Beim Tod bleiben die Seelen liegen. Stirbst du vorher erneut, sind sie weg.
 - Gegner haben Haltung (Poise): erst genug Schaden in kurzer Zeit lässt sie zucken.
-- Spielstände werden noch nicht gespeichert.
+- Der Spielstand liegt in `daten/spielstand.json` und wird automatisch gespeichert.
+  Neues Spiel: diese Datei löschen. Teststarts mit `--area=` und "Eigenes Level" speichern nicht.
+
+## Tests
+
+```
+python -m unittest discover -s tests -v
+```

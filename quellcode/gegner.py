@@ -336,6 +336,12 @@ class Enemy2:
         self.anim.play("hurt", loop=False, restart=True)
         return "hit"
 
+    def als_besiegt(self):
+        """Aus dem Spielstand: liegt schon tot da."""
+        self.hp, self.vx, self.state = 0, 0, "dead"
+        self.anim.play("dead", loop=False, restart=True)
+        self.anim.update(10**6)
+
     # ---- KI
     def _patrol(self, solids):
         if self.pause > 0:
@@ -620,6 +626,12 @@ class Enemy:
         self.cooldown = 0
         self.hit_done = False
         self.anim.play("idle", restart=True)
+
+    def als_besiegt(self):
+        """Aus dem Spielstand: liegt schon tot da."""
+        self.hp, self.vx, self.state = 0, 0, "dead"
+        self.anim.play("death", loop=False, restart=True)
+        self.anim.update(10**6)
 
     # ---- Kampf
     def attack_rect(self):

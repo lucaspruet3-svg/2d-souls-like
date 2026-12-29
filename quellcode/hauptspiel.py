@@ -57,6 +57,7 @@ from .gegner import (
 )
 from .level import build_area, load_level
 from .leveldaten import AREA_IDS
+from . import spielstand
 from .steuerung import Bindings, Input, Menu, binding_name
 
 
@@ -825,16 +826,31 @@ def main():
     level, solids, world_w, world_h, enemies, title_timer = None, [], 0, 0, [], 0
 
     def spawn_enemies(lv):
-        out = [Enemy(x, y, enemy_anims) for x, y in getattr(lv, "enemy_spawns", [])]
+        out, kennungen, anzahl = [], [], {}
+
+        def merke(art, x, y):                  # Kennung aus Art + Startpunkt, übersteht Neustarts
+            nr = anzahl.get((art, x, y), 0)
+            anzahl[(art, x, y)] = nr + 1
+            kennungen.append(f"{art}:{x}:{y}:{nr}")
+
+        for x, y in getattr(lv, "enemy_spawns", []):
+            out.append(Enemy(x, y, enemy_anims))
+            merke("enemy", x, y)
         for x, y in getattr(lv, "enemy2_spawns", []):          # ohne Dateien erscheint ersatzweise Gegner 1
             out.append(Enemy2(x, y, enemy2_anims) if enemy2_anims else Enemy(x, y, enemy_anims))
+            merke("enemy2", x, y)
         for x, y in getattr(lv, "werewolf_spawns", []):        # ohne Werwolf-Dateien: Gegner 2, sonst Gegner 1
             if werewolf_anims:
                 out.append(Werewolf(x, y, werewolf_anims))
             else:
                 out.append(Enemy2(x, y, enemy2_anims) if enemy2_anims else Enemy(x, y, enemy_anims))
+            merke("werewolf", x, y)
         if boss_anims:
-            out += [Boss(x, y, boss_anims) for x, y in getattr(lv, "boss_spawns", [])]
+            for x, y in getattr(lv, "boss_spawns", []):
+                out.append(Boss(x, y, boss_anims))
+                merke("boss", x, y)
+        for en, kennung in zip(out, kennungen):
+            en.kennung = kennung
         return out
 
     checkpoint = None                      # (Gebietsname, Position) des letzten Lagerfeuers
@@ -843,6 +859,11 @@ def main():
     death_timer = victory_timer = 0
 
     area_enemies = {}                      # Gebietsname -> Gegner, damit Besiegte besiegt bleiben
+
+    besiegt = {}                           # Gebietsname -> Kennungen besiegter Gegner (wird gespeichert)
+
+    def merke_besiegt(gebiet, en):
+        besiegt.setdefault(gebiet, set()).add(en.kennung)
 
     def enter_area(lv):
         """Neues Gebiet betreten: Welt, Gegner und Spielerposition setzen."""
@@ -859,6 +880,9 @@ def main():
                         en.respawn()
             else:
                 enemies = spawn_enemies(lv)
+                for en in enemies:
+                    if en.kennung in besiegt.get(name, ()):
+                        en.als_besiegt()
                 if name:
                     area_enemies[name] = enemies
             title_timer = 200 if getattr(lv, "title", "") else 0
@@ -871,7 +895,25 @@ def main():
         player.teleport(spawn)
         safe_pos = spawn
 
-    enter_area(load_level(VIEW_W, VIEW_H))     # Startgebiet (Höhle, siehe START_AREA in level.py)
+    start_area = "custom" if "--custom" in sys.argv else None
+    for a in sys.argv[1:]:
+        if a.startswith("--area="):
+            start_area = a[len("--area="):]
+    speichern_aktiv = start_area is None       # Teststarts (--area, Editor F5) rühren den Spielstand nicht an
+    stand = spielstand.laden() if speichern_aktiv else None
+
+    def gueltig(lv, pos):
+        """Kann der Spieler dort stehen? (Level können seit dem Speichern geändert worden sein.)"""
+        koerper = pygame.Rect(0, 0, HITBOX_W, HITBOX_H)
+        koerper.midbottom = pos
+        return (0 <= pos[0] <= lv.world_w and 0 < pos[1] <= lv.world_h
+                and not any(koerper.colliderect(s) for s in lv.solids))
+
+    if stand:
+        besiegt.update({g: set(k) for g, k in stand["besiegt"].items()})
+        enter_area(build_area(stand["gebiet"], VIEW_W, VIEW_H, stand["herkunft"]))
+    else:
+        enter_area(load_level(VIEW_W, VIEW_H))  # Startgebiet (Höhle, siehe START_AREA in level.py)
     debug = False
     tune_enemy = False                         # F4: +/- wirkt auf den nächsten Gegner statt auf den Spieler
     player_was_dead = False
@@ -879,20 +921,67 @@ def main():
     pending_from = None                        # Gebiet, aus dem man kommt (None = Neuladen / Debug-Wechsel)
     fade = 0
     mode = "menu"                              # "menu" oder "game"
-    start_area = "custom" if "--custom" in sys.argv else None
-    for a in sys.argv[1:]:
-        if a.startswith("--area="):
-            start_area = a[len("--area="):]
     if start_area in AREA_IDS:                       # vom Editor (F5) gestartet: direkt in die Zone
         enter_area(build_area(start_area, VIEW_W, VIEW_H))
         mode = "game"
         menu.in_game = True
     checkpoint = (getattr(level, "name", None), player.spawn)
 
+    if stand:
+        s = stand["spieler"]
+        player.souls, player.level = s["seelen"], s["stufe"]
+        player.max_hp, player.max_stamina, player.damage_bonus = s["max_hp"], s["max_ausdauer"], s["schaden"]
+        player.hp, player.flasks = min(s["hp"], s["max_hp"]), min(s["flaschen"], HEAL_FLASKS)
+        player.stamina = float(player.max_stamina)
+
+        def pruefe_ort(eintrag):
+            lv = level if eintrag["gebiet"] == level.name else build_area(eintrag["gebiet"], VIEW_W, VIEW_H)
+            pos = tuple(eintrag["pos"])
+            return pos if gueltig(lv, pos) else lv.player_spawn
+
+        checkpoint = (stand["checkpoint"]["gebiet"], pruefe_ort(stand["checkpoint"]))
+        lache = stand["seelenlache"]
+        if lache:
+            bloodstain = {"area": lache["gebiet"], "pos": pruefe_ort(lache), "souls": lache["seelen"]}
+        if checkpoint[0] == level.name:        # am Lagerfeuer weitermachen, sonst am Eingang des Gebiets
+            player.teleport(checkpoint[1])
+            safe_pos = checkpoint[1]
+        menu.in_game = True                    # Menü zeigt "Fortsetzen"
+
+    gespeichert = None
+
+    def sichern():
+        """Schreibt den Spielstand, sobald sich etwas Dauerhaftes geändert hat."""
+        nonlocal gespeichert, speichern_aktiv
+        if getattr(level, "name", None) == "custom":
+            speichern_aktiv = False            # "Eigenes Level" ist eine Spielwiese
+        if not speichern_aktiv or not getattr(level, "name", None):
+            return
+        tot = player.state == "dead"           # beim Laden steht man dann wiederbelebt am Lagerfeuer
+        daten = {
+            "spieler": {"seelen": player.souls, "stufe": player.level, "max_hp": player.max_hp,
+                        "max_ausdauer": player.max_stamina, "schaden": player.damage_bonus,
+                        "hp": player.max_hp if tot else max(1, player.hp),
+                        "flaschen": HEAL_FLASKS if tot else player.flasks},
+            "gebiet": checkpoint[0] if tot else level.name,
+            "herkunft": None if tot else getattr(level, "came_from", None),
+            "checkpoint": {"gebiet": checkpoint[0], "pos": [round(v) for v in checkpoint[1]]},
+            "seelenlache": None if not bloodstain else {
+                "gebiet": bloodstain["area"], "pos": [round(v) for v in bloodstain["pos"]],
+                "seelen": bloodstain["souls"]},
+            "besiegt": {g: sorted(k) for g, k in sorted(besiegt.items())},
+        }
+        if daten != gespeichert:
+            gespeichert = daten                # auch bei Fehler merken: nicht jeden Frame neu versuchen
+            fehler = spielstand.speichern(daten)
+            if fehler:
+                print(fehler)
+
     while True:
         dt = min(clock.tick(FPS), 50)
         events = pygame.event.get()
         if any(e.type == pygame.QUIT for e in events):
+            sichern()
             quit_game()
 
         # ================= Menü =================
@@ -900,7 +989,7 @@ def main():
             for e in events:
                 result = menu.handle_event(e)
                 if result == "quit":
-                    quit_game()
+                    quit_game()                # Spielstand wurde beim Öffnen des Menüs geschrieben
                 if result == "custom":
                     enter_area(build_area("custom", VIEW_W, VIEW_H))
                     checkpoint = ("custom", player.spawn)
@@ -927,6 +1016,7 @@ def main():
             if e.type != pygame.KEYDOWN:
                 continue
             if e.key == pygame.K_ESCAPE:
+                sichern()
                 mode = "menu"
                 menu.screen = "main"
                 menu.sel = 0
@@ -941,6 +1031,7 @@ def main():
             if e.key == pygame.K_F6 and getattr(level, "data_driven", False) and not pending_area:
                 pending_area = level.name      # Gebiet neu laden (nach Speichern im Editor)
                 area_enemies.pop(level.name, None)    # Gegner neu aus der Datei setzen
+                besiegt.pop(level.name, None)
                 pending_from = None
             if e.key == pygame.K_F3:
                 print("FRAME_MS = {")
@@ -1019,6 +1110,7 @@ def main():
                     en.take_hit(player.attack_damage(), player.facing)
                     if en.state == "dead":
                         player.souls += en.SOULS
+                        merke_besiegt(getattr(level, "name", None), en)
                         if isinstance(en, Boss):
                             victory_timer = 300
 
@@ -1074,6 +1166,8 @@ def main():
                     and player.rect.colliderect(exit_rect)):
                 pending_area = level.exit_to
                 pending_from = getattr(level, "name", None)
+
+        sichern()
 
         # Kamera folgt dem Spieler
         cam_x, cam_y = camera(player.rect, world_w, world_h)

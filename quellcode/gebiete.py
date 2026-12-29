@@ -1167,6 +1167,7 @@ class CustomLevel:
         data = load_level(area)
         self.area = area
         self.data_driven = True
+        self.came_from = came_from
         self.w, self.h = data["w"], data["h"]
         self.tiles = data["tiles"]
         self.sky_mode, self.bg, self.dark = data["sky"], data["bg"], data["dark"]

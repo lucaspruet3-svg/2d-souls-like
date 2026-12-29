@@ -78,12 +78,12 @@ class AnimData:
 
 def load_gif(path: Path, fixed_ms: int) -> AnimData:
     """Lädt ein GIF. Die Frame-Dauer wird fest vorgegeben (GIF-Zeiten sind oft unbrauchbar)."""
-    img = Image.open(path)
-    frames = []
-    for frame in ImageSequence.Iterator(img):
-        rgba = frame.convert("RGBA")
-        surf = pygame.image.frombuffer(rgba.tobytes(), rgba.size, "RGBA").convert_alpha()
-        frames.append(surf)
+    with Image.open(path) as img:
+        frames = []
+        for frame in ImageSequence.Iterator(img):
+            rgba = frame.convert("RGBA")
+            surf = pygame.image.frombuffer(rgba.tobytes(), rgba.size, "RGBA").convert_alpha()
+            frames.append(surf)
     return AnimData(frames, [fixed_ms] * len(frames))
 
 

@@ -997,9 +997,10 @@ def main():
                 result = menu.handle_event(e)
                 if result == "quit":
                     quit_game()                # Spielstand wurde beim Öffnen des Menüs geschrieben
-                if result == "custom":
-                    enter_area(build_area("custom", VIEW_W, VIEW_H))
-                    checkpoint = ("custom", player.spawn)
+                if result and result.startswith("area:"):
+                    selected_area = result.split(":", 1)[1]
+                    enter_area(build_area(selected_area, VIEW_W, VIEW_H))
+                    checkpoint = (selected_area, player.spawn)
                     bloodstain = None
                     mode = "game"
                     menu.in_game = True

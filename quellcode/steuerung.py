@@ -36,6 +36,11 @@ ACTIONS = [
     ("revive", "Wiederbeleben (Debug)"),
 ]
 
+MENU_AREAS = [
+    ("cave", "Höhle"), ("forest", "Wald"), ("swamp", "Sumpf"), ("village", "Verlassenes Dorf"),
+    ("frost", "Frostpass"), ("fortress", "Festung"), ("volcano", "Feuerreich"), ("sky", "Himmelstempel"),
+]
+
 # Eine Belegung ist ("key", Tastencode) oder ("mouse", Maustaste).
 DEFAULTS = {
     "left":        [("key", pg.K_a), ("key", pg.K_LEFT)],
@@ -221,8 +226,9 @@ class Menu:
         self.b = bindings
         self.w, self.h = size
         self.in_game = False          # True: Menü wurde aus dem laufenden Spiel geöffnet
-        self.screen = "main"          # "main" oder "controls"
+        self.screen = "main"          # "main", "areas" oder "controls"
         self.sel = 0                  # Auswahl im Hauptmenü
+        self.area_sel = 0
         self.csel = [0, 0]            # Auswahl im Editor: [Zeile, Spalte]
         self.capture = None           # (aktion, slot), solange auf eine Taste gewartet wird
         self.message = ""
@@ -248,6 +254,15 @@ class Menu:
         for i in range(4):
             r = pg.Rect(menu_x, menu_y + i * 88, menu_w, 70)
             self.main_rects.append(r)
+
+        card_w, card_h = min(520, round(self.w * .30)), 88
+        gap_x, gap_y = 32, 24
+        start_x, start_y = (self.w - (card_w * 2 + gap_x)) // 2, round(self.h * .29)
+        self.area_rects = [pg.Rect(start_x + (i % 2) * (card_w + gap_x),
+                                   start_y + (i // 2) * (card_h + gap_y), card_w, card_h)
+                           for i in range(len(MENU_AREAS))]
+        self.area_back_rect = pg.Rect(0, 0, 260, 58)
+        self.area_back_rect.center = (self.w // 2, round(self.h * .91))
 
         n = len(ACTIONS)
         self.top, self.row_h = 138, 38
@@ -276,28 +291,62 @@ class Menu:
 
     # ------------------------------------------------------------ Events
     def handle_event(self, e):
-        """Gibt 'play', 'custom', 'quit' oder None zurück."""
+        """Gibt 'play', 'area:<id>', 'quit' oder None zurück."""
         if self.capture:
             self._capture_event(e)
             return None
         if self.screen == "main":
             return self._main_event(e)
+        if self.screen == "areas":
+            return self._areas_event(e)
         self._controls_event(e)
         return None
 
     def _main_items(self):
         return [("Fortsetzen" if self.in_game else "Spiel starten", "play"),
-                ("Eigenes Level", "custom"),
+                ("Bereiche spielen", "areas"),
                 ("Steuerung", "controls"),
                 ("Beenden", "quit")]
 
     def _activate_main(self, action):
+        if action == "areas":
+            self.screen = "areas"
+            self.area_sel = 0
+            return None
         if action == "controls":
             self.screen = "controls"
             self.csel = [0, 0]
             self.message = ""
             return None
-        return action          # "play", "custom" oder "quit"
+        return action          # "play" oder "quit"
+
+    def _areas_event(self, e):
+        if e.type == pg.KEYDOWN:
+            if e.key == pg.K_ESCAPE:
+                self.screen = "main"
+            elif e.key == pg.K_LEFT:
+                self.area_sel = (self.area_sel // 2) * 2 + (1 - self.area_sel % 2)
+            elif e.key == pg.K_RIGHT:
+                self.area_sel = (self.area_sel // 2) * 2 + (1 - self.area_sel % 2)
+            elif e.key == pg.K_UP:
+                self.area_sel = (self.area_sel - 2) % len(MENU_AREAS)
+            elif e.key == pg.K_DOWN:
+                self.area_sel = (self.area_sel + 2) % len(MENU_AREAS)
+            elif e.key in (pg.K_RETURN, pg.K_KP_ENTER):
+                return "area:" + MENU_AREAS[self.area_sel][0]
+        elif e.type == pg.MOUSEMOTION:
+            for i, rect in enumerate(self.area_rects):
+                if rect.collidepoint(e.pos):
+                    self.area_sel = i
+        elif e.type == pg.MOUSEBUTTONDOWN and e.button == 1:
+            if self.area_back_rect.collidepoint(e.pos):
+                self.screen = "main"
+            else:
+                for i, rect in enumerate(self.area_rects):
+                    if rect.collidepoint(e.pos):
+                        self.area_sel = i
+                        return "area:" + MENU_AREAS[i][0]
+        return None
 
     def _main_event(self, e):
         items = self._main_items()
@@ -405,10 +454,12 @@ class Menu:
         surf.fill(BG)
         if self.screen == "main":
             self._draw_main(surf)
+        elif self.screen == "areas":
+            self._draw_areas(surf)
         else:
             self._draw_controls(surf)
 
-    def _draw_main(self, surf):
+    def _draw_main(self, surf, area_select=False):
         # Horizontale Schichten halten den Hintergrund ruhig hinter dem Menü.
         for i in range(28):
             shade = i / 27
@@ -445,6 +496,30 @@ class Menu:
         pg.draw.polygon(surf, (255, 208, 112), [(glow_x - 5, glow_y + 10), (glow_x + 1, glow_y - 4),
                          (glow_x + 7, glow_y + 10)])
 
+        if area_select:
+            shade = pg.Surface((self.w, self.h), pg.SRCALPHA)
+            shade.fill((5, 7, 11, 138))
+            surf.blit(shade, (0, 0))
+            self._text(surf, self.f_title, "BEREICH WÄHLEN", GOLD,
+                       center=(self.w // 2, round(self.h * .15)))
+            self._text(surf, self.f_small, "WÄHLE, WO DEINE REISE BEGINNT", DIM,
+                       center=(self.w // 2, round(self.h * .21)))
+            for i, (rect, (_, label)) in enumerate(zip(self.area_rects, MENU_AREAS)):
+                selected = i == self.area_sel
+                pg.draw.rect(surf, (25, 28, 35), rect, border_radius=5)
+                pg.draw.rect(surf, GOLD if selected else (74, 76, 80), rect,
+                             2 if selected else 1, border_radius=5)
+                if selected:
+                    pg.draw.rect(surf, GOLD, (rect.left, rect.top + 10, 4, rect.height - 20))
+                self._text(surf, self.f_small, f"{i + 1:02d}", DIM,
+                           midleft=(rect.left + 24, rect.centery))
+                self._text(surf, self.f_mid, label, GOLD if selected else TEXT,
+                           midleft=(rect.left + 72, rect.centery))
+            self._button(surf, self.area_back_rect, "Zurück", False)
+            self._text(surf, self.f_small, "PFEILTASTEN + ENTER ODER MAUS", DIM,
+                       midbottom=(self.w // 2, self.h - 18))
+            return
+
         cx = round(self.w * .12)
         title_y = round(self.h * .20)
         pg.draw.line(surf, (150, 100, 54), (cx, title_y - 46), (cx + 96, title_y - 46), 2)
@@ -467,6 +542,9 @@ class Menu:
                    midleft=(cx, self.h - 38))
         self._text(surf, self.f_small, "DIE WELT VERGISST NICHT", (111, 111, 119),
                    midright=(self.w - 48, self.h - 30))
+
+    def _draw_areas(self, surf):
+        self._draw_main(surf, area_select=True)
 
     def _draw_controls(self, surf):
         cx = self.w // 2
